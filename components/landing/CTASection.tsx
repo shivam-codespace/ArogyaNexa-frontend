@@ -2,10 +2,14 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Shield } from 'lucide-react';
+import { imageSelectors } from '@/lib/images';
 
 export default function CTASection() {
   const ref = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
+
+  // Get background image
+  const backgroundImage = imageSelectors.getCrystallineBackground();
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -22,6 +26,18 @@ export default function CTASection() {
         <div
           className={`relative overflow-hidden rounded-3xl clinical-gradient p-12 lg:p-20 text-center transition-all duration-700 ${visible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}`}
         >
+          {/* Background image */}
+          {backgroundImage && (
+            <div 
+              className="absolute inset-0 opacity-10"
+              style={{ 
+                backgroundImage: `url(${backgroundImage.src})`,
+                backgroundSize: 'cover',
+                backgroundPosition: 'center'
+              }}
+            />
+          )}
+          
           {/* Background decoration */}
           <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2 pointer-events-none" />
           <div className="absolute bottom-0 left-0 w-64 h-64 bg-white/5 rounded-full translate-y-1/2 -translate-x-1/2 pointer-events-none" />

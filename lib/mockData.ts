@@ -33,7 +33,7 @@ export const MOCK_PRODUCTS: ProductResponse[] = [
     manufacturingDate: '2024-01-15', expiryDate: '2026-01-15',
     nearExpiry: false, expired: false, weightGrams: 50,
     mrp: 28.00, discountPercent: 12, finalPrice: 24.50,
-    mainImageUrl: '', extraImageUrls: [], status: 'ACTIVE',
+    mainImageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCNJldAbMpdkNKc5OG0yrIJkUeNjRlcv-hU0eUCZO6mSzyIWeUQt-uTRRq9zPgEQOSYdeB5zsQOnQj_dRfGN3l2lEHAIs_AA9zfMWBTr2DVWbXcuFb167zJmT9XXDdntLpPlyb1ukPKw2IPYVzBade-kdm1NcPUxQjUpKp5w07MOFbY4yeMDhazGmhSEFPRa2btJ6-bOgI01pnFzQ_QvmUrMQnem2k0DhDmFiz-FwtNiSyOD_H46NhBnDj5z799spcCimFHtz8DnS0', extraImageUrls: [], status: 'ACTIVE',
     createdAt: '2024-01-15T10:00:00Z',
   },
   {
@@ -49,7 +49,7 @@ export const MOCK_PRODUCTS: ProductResponse[] = [
     manufacturingDate: '2024-02-01', expiryDate: '2026-02-01',
     nearExpiry: false, expired: false, weightGrams: 30,
     mrp: 20.00, discountPercent: 9, finalPrice: 18.25,
-    mainImageUrl: '', extraImageUrls: [], status: 'ACTIVE',
+    mainImageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDHnke7qZsqgtk2FM-U3VRk7mI5k_F26e8pEVEoFjzdNSzpaDWXw-iGVA95DS9BUWlYzvk_UZH_jXpoQl93-lrPaAZOjpJK5TNT4NEoiJwQy9LbBby-rLD0wk2QBeTVFhlg9u97pTfUtyqz5ri-GVL2nZfo5S_nKvISLyeQNf11bxeV3iDxtDF6favIF65ewEOXvItSb4nlCfGoqn_KenuxJKJbCy45ml41D5TyqidTQHEvPUEybDa5PzvdMkl9eL6e2Iz_fpR1bQ0', extraImageUrls: [], status: 'ACTIVE',
     createdAt: '2024-02-01T10:00:00Z',
   },
   {
@@ -65,7 +65,7 @@ export const MOCK_PRODUCTS: ProductResponse[] = [
     manufacturingDate: '2024-03-01', expiryDate: '2025-03-01',
     nearExpiry: true, expired: false, weightGrams: 40,
     mrp: 35.00, discountPercent: 9, finalPrice: 32.00,
-    mainImageUrl: '', extraImageUrls: [], status: 'ACTIVE',
+    mainImageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCvHzcXAW_Y-gnSukOwbELqIddyLhFo0lod4Q-HikxVBICqnVrUugPObcdMsWhK1XQ8MrkDHD7TjZKaFlVoHUvSOn2Ap1jVbdTSKhMZnaZAeJasqvPaeyaZZQDirEiz4K2ZB0FgGhinH7Tws1DPymckQN_xX5wqJI19-49M77lMWcsGbE-NxEgM884Kd0jT3SmgahJelryPxKFbehYUq7b0sPLKatkqXWMI5-m-8QQXXWUkA7Z9-XMydNxJsXcVDOnveTwj4omND4', extraImageUrls: [], status: 'ACTIVE',
     createdAt: '2024-03-01T10:00:00Z',
   },
   {
@@ -81,7 +81,7 @@ export const MOCK_PRODUCTS: ProductResponse[] = [
     manufacturingDate: '2024-04-01', expiryDate: '2026-04-01',
     nearExpiry: false, expired: false, weightGrams: 120,
     mrp: 50.00, discountPercent: 8, finalPrice: 45.99,
-    mainImageUrl: '', extraImageUrls: [], status: 'ACTIVE',
+    mainImageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCrKeCrctTdVM14rwscYbBKIUYpbhF7xtGgQ8K-t5fniY41uWu8MDwobGkfSpRiRNQzpy1GJktAL-3S97mHu9mzgeWqXtmtpZIpeSbpfPfIOk1qhOQAQAeToSvZ-rUp4P3RBh9zHW0PEDbVl-erB5tu9HOkjZyhoL5hlR6jqPJ0wHGakwmXU6NJDUzWZT6KbpvpKX_B8CqYjWgBkoXArwsIi1PRofEtyVSiZBxBfpZhEiEd1bdGQeG3-qWb5dzm0mSJWL6p0bbwzR8', extraImageUrls: [], status: 'ACTIVE',
     createdAt: '2024-04-01T10:00:00Z',
   },
   {
@@ -97,7 +97,7 @@ export const MOCK_PRODUCTS: ProductResponse[] = [
     manufacturingDate: '2024-05-01', expiryDate: '2026-05-01',
     nearExpiry: false, expired: false, weightGrams: 25,
     mrp: 14.00, discountPercent: 11, finalPrice: 12.50,
-    mainImageUrl: '', extraImageUrls: [], status: 'ACTIVE',
+    mainImageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuC6zttf1-55pMpaKmwfNngxy91ODdCdA8UdZRWHJdqgoMUdSBPVoKWTOUibev8Er-gp4yE1VwfJFaBX2aoT3KibCrTlLXsHGltAKjQnwEj23wH8PSHBBsOi24bjgcuhLcF_sPfYTZc4FVkbz7X6CEouzVM26EfQ7YLVdgWEx3LGQ9T9aeuCsbuvEwsaHUsHMOJNcj_eHz6Nv_8e2roplZAjnYR55HcF8mLxHp4Nd-uVA4AphjIN7nEuLISL4DW1j0xHmUvPaSs56FY', extraImageUrls: [], status: 'ACTIVE',
     createdAt: '2024-05-01T10:00:00Z',
   },
   {
@@ -113,7 +113,7 @@ export const MOCK_PRODUCTS: ProductResponse[] = [
     manufacturingDate: '2024-06-01', expiryDate: '2029-06-01',
     nearExpiry: false, expired: false, weightGrams: 350,
     mrp: 95.00, discountPercent: 6, finalPrice: 89.00,
-    mainImageUrl: '', extraImageUrls: [], status: 'ACTIVE',
+    mainImageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDnKRR4OpFsLya6PWGPAmoI4KWdiD3xwjB2MP6vrZUiEoMPXq_EU-kqkH0XQ2aO8qON2J-44DzRvwOKE47TX32EY7B3sQfBQ2tgu6tcyFgO9tPYftyhdMuBpFc0_PP26Ey94IqgVg3slIDdaowPdFsp1Igkv92w2lJSUO9eCDANSuw6pCHoN3-EH8CpFU7qBRz1rikQipwG2vtyfVG-e89MrTCYfZczZIkXRzeX8ADgorSD-n3_N6Im8UlNZmXxmyT4kRITW7Al66s', extraImageUrls: [], status: 'ACTIVE',
     createdAt: '2024-06-01T10:00:00Z',
   },
   {
@@ -129,7 +129,7 @@ export const MOCK_PRODUCTS: ProductResponse[] = [
     manufacturingDate: '2024-07-01', expiryDate: '2026-07-01',
     nearExpiry: false, expired: false, weightGrams: 45,
     mrp: 22.00, discountPercent: 0, finalPrice: 22.00,
-    mainImageUrl: '', extraImageUrls: [], status: 'ACTIVE',
+    mainImageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDJ66Nz7F5W3Fx7SL_8YKWft_PXTIH-F8Twgq-a5R8NuToQ4oKjzhs7aAK4D4uao3m4TQc9-CKVrtOYFFFt88vocSOWEiotNCZkpWnf-tperQikOTA3HuWzjI2HifIUhHoryHS0ziBruSzkmHWOezBTU3elUWsTwUsh3W4SS3D8ItIgfcfouwLN3bcOp-MqqpnpLH2dfK15Nn8nXyeuL_ERjpgjC7V7YCxkutMJfw5AJfaNogbsK-vlc9E-9Ker_cVKJPVEwPQ0dmQ', extraImageUrls: [], status: 'ACTIVE',
     createdAt: '2024-07-01T10:00:00Z',
   },
   {
@@ -145,7 +145,7 @@ export const MOCK_PRODUCTS: ProductResponse[] = [
     manufacturingDate: '2024-08-01', expiryDate: '2026-08-01',
     nearExpiry: false, expired: false, weightGrams: 80,
     mrp: 32.00, discountPercent: 11, finalPrice: 28.50,
-    mainImageUrl: '', extraImageUrls: [], status: 'ACTIVE',
+    mainImageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAXZr4lB-uWkLsH1755JEwgeePPZCoGoIA_FyW0Hb3ATC1dWQH8W2pefkT59ufu1i-B6KbSQp1G-BjcYkSylTEl-IDEtjZC8nCcc7oAeD2W8rTLmOXaKMg1L5YAHZc-ve6eZymj8-xs2meV7ZiugXDTHJH1IgangIo6uSZ-KB-JJJs55l0LXXX_vtHP8dxplfAyCZXOdsFF9bzSt-EfC4YbCM7ubJub2X0vEj3uM7KyW6fDD-0Me74mXdw7pFwdpEmeb_gS9J-yPd8', extraImageUrls: [], status: 'ACTIVE',
     createdAt: '2024-08-01T10:00:00Z',
   },
   {
@@ -161,7 +161,7 @@ export const MOCK_PRODUCTS: ProductResponse[] = [
     manufacturingDate: '2024-09-01', expiryDate: '2026-09-01',
     nearExpiry: false, expired: false, weightGrams: 55,
     mrp: 18.00, discountPercent: 0, finalPrice: 18.00,
-    mainImageUrl: '', extraImageUrls: [], status: 'ACTIVE',
+    mainImageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCNJldAbMpdkNKc5OG0yrIJkUeNjRlcv-hU0eUCZO6mSzyIWeUQt-uTRRq9zPgEQOSYdeB5zsQOnQj_dRfGN3l2lEHAIs_AA9zfMWBTr2DVWbXcuFb167zJmT9XXDdntLpPlyb1ukPKw2IPYVzBade-kdm1NcPUxQjUpKp5w07MOFbY4yeMDhazGmhSEFPRa2btJ6-bOgI01pnFzQ_QvmUrMQnem2k0DhDmFiz-FwtNiSyOD_H46NhBnDj5z799spcCimFHtz8DnS0', extraImageUrls: [], status: 'ACTIVE',
     createdAt: '2024-09-01T10:00:00Z',
   },
   {
@@ -177,7 +177,7 @@ export const MOCK_PRODUCTS: ProductResponse[] = [
     manufacturingDate: '2024-10-01', expiryDate: '2026-10-01',
     nearExpiry: false, expired: false, weightGrams: 20,
     mrp: 10.00, discountPercent: 0, finalPrice: 10.00,
-    mainImageUrl: '', extraImageUrls: [], status: 'ACTIVE',
+    mainImageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDHnke7qZsqgtk2FM-U3VRk7mI5k_F26e8pEVEoFjzdNSzpaDWXw-iGVA95DS9BUWlYzvk_UZH_jXpoQl93-lrPaAZOjpJK5TNT4NEoiJwQy9LbBby-rLD0wk2QBeTVFhlg9u97pTfUtyqz5ri-GVL2nZfo5S_nKvISLyeQNf11bxeV3iDxtDF6favIF65ewEOXvItSb4nlCfGoqn_KenuxJKJbCy45ml41D5TyqidTQHEvPUEybDa5PzvdMkl9eL6e2Iz_fpR1bQ0', extraImageUrls: [], status: 'ACTIVE',
     createdAt: '2024-10-01T10:00:00Z',
   },
   {
@@ -193,7 +193,7 @@ export const MOCK_PRODUCTS: ProductResponse[] = [
     manufacturingDate: '2024-11-01', expiryDate: '2026-11-01',
     nearExpiry: false, expired: false, weightGrams: 35,
     mrp: 25.00, discountPercent: 8, finalPrice: 23.00,
-    mainImageUrl: '', extraImageUrls: [], status: 'ACTIVE',
+    mainImageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCvHzcXAW_Y-gnSukOwbELqIddyLhFo0lod4Q-HikxVBICqnVrUugPObcdMsWhK1XQ8MrkDHD7TjZKaFlVoHUvSOn2Ap1jVbdTSKhMZnaZAeJasqvPaeyaZZQDirEiz4K2ZB0FgGhinH7Tws1DPymckQN_xX5wqJI19-49M77lMWcsGbE-NxEgM884Kd0jT3SmgahJelryPxKFbehYUq7b0sPLKatkqXWMI5-m-8QQXXWUkA7Z9-XMydNxJsXcVDOnveTwj4omND4', extraImageUrls: [], status: 'ACTIVE',
     createdAt: '2024-11-01T10:00:00Z',
   },
   {
@@ -209,7 +209,7 @@ export const MOCK_PRODUCTS: ProductResponse[] = [
     manufacturingDate: '2024-12-01', expiryDate: '2026-12-01',
     nearExpiry: false, expired: false, weightGrams: 60,
     mrp: 38.00, discountPercent: 5, finalPrice: 36.10,
-    mainImageUrl: '', extraImageUrls: [], status: 'ACTIVE',
+    mainImageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCrKeCrctTdVM14rwscYbBKIUYpbhF7xtGgQ8K-t5fniY41uWu8MDwobGkfSpRiRNQzpy1GJktAL-3S97mHu9mzgeWqXtmtpZIpeSbpfPfIOk1qhOQAQAeToSvZ-rUp4P3RBh9zHW0PEDbVl-erB5tu9HOkjZyhoL5hlR6jqPJ0wHGakwmXU6NJDUzWZT6KbpvpKX_B8CqYjWgBkoXArwsIi1PRofEtyVSiZBxBfpZhEiEd1bdGQeG3-qWb5dzm0mSJWL6p0bbwzR8', extraImageUrls: [], status: 'ACTIVE',
     createdAt: '2024-12-01T10:00:00Z',
   },
 ];

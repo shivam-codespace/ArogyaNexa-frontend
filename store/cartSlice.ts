@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import { cartApi } from '@/lib/api/cart';
+import { cartService } from '@/lib/services/cart.service';
 import type { CartResponse } from '@/types/cart';
 
 interface CartState {
@@ -16,7 +16,7 @@ const initialState: CartState = {
 
 export const fetchCartThunk = createAsyncThunk('cart/fetch', async (_, { rejectWithValue }) => {
   try {
-    const { data } = await cartApi.get();
+    const { data } = await cartService.get();
     return data.data;
   } catch (err: unknown) {
     const error = err as { response?: { data?: { message?: string } } };
@@ -28,7 +28,7 @@ export const addToCartThunk = createAsyncThunk(
   'cart/addItem',
   async ({ productId, quantity }: { productId: number; quantity: number }, { rejectWithValue }) => {
     try {
-      const { data } = await cartApi.addItem({ productId, quantity });
+      const { data } = await cartService.addItem({ productId, quantity });
       return data.data;
     } catch (err: unknown) {
       const error = err as { response?: { data?: { message?: string } } };
@@ -41,7 +41,7 @@ export const removeFromCartThunk = createAsyncThunk(
   'cart/removeItem',
   async (itemUuid: string, { rejectWithValue }) => {
     try {
-      const { data } = await cartApi.removeItem(itemUuid);
+      const { data } = await cartService.removeItem(itemUuid);
       return data.data;
     } catch (err: unknown) {
       const error = err as { response?: { data?: { message?: string } } };
@@ -54,7 +54,7 @@ export const updateCartItemThunk = createAsyncThunk(
   'cart/updateItem',
   async ({ itemUuid, quantity }: { itemUuid: string; quantity: number }, { rejectWithValue }) => {
     try {
-      const { data } = await cartApi.updateItem(itemUuid, quantity);
+      const { data } = await cartService.updateItem(itemUuid, quantity);
       return data.data;
     } catch (err: unknown) {
       const error = err as { response?: { data?: { message?: string } } };

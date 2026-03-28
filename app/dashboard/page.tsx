@@ -6,8 +6,8 @@ import Footer from '@/components/ui/Footer';
 import ProtectedRoute from '@/components/ui/ProtectedRoute';
 import { ToastContainer } from '@/components/ui/Toast';
 import { useAppSelector } from '@/hooks/useAppDispatch';
-import { ordersApi } from '@/lib/api/orders';
-import { MOCK_ORDERS, MOCK_WELLNESS } from '@/lib/mockData';
+import { ordersService } from '@/lib/services/orders.service';
+import { staticService } from '@/lib/services/static.service';
 import { formatCurrency, formatDate } from '@/lib/utils';
 import type { OrderResponse } from '@/types/order';
 
@@ -22,12 +22,16 @@ export default function PatientDashboardPage() {
 function PatientDashboardContent() {
   const { user } = useAppSelector(s => s.auth);
   const [recentOrders, setRecentOrders] = useState<OrderResponse[]>([]);
-  const [wellnessScore] = useState(MOCK_WELLNESS.score); // Replace with: GET /api/v1/users/me/wellness-score
+  const [wellnessScore, setWellnessScore] = useState(0);
 
   useEffect(() => {
-    ordersApi.list({ page: 0, size: 3 })
+    ordersService.list({ page: 0, size: 3 })
       .then(({ data }) => setRecentOrders(data.data.content))
-      .catch(() => setRecentOrders(MOCK_ORDERS.slice(0, 3))); // Fallback to mock
+      .catch(() => setRecentOrders([]));
+
+    staticService.getWellness()
+      .then(({ data }) => setWellnessScore(data.data.score))
+      .catch(() => setWellnessScore(0));
   }, []);
 
   const circumference = 2 * Math.PI * 88;

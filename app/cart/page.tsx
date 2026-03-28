@@ -10,7 +10,6 @@ import LoadingSpinner from '@/components/ui/LoadingSpinner';
 import { ToastContainer, showToast } from '@/components/ui/Toast';
 import { useAppDispatch, useAppSelector } from '@/hooks/useAppDispatch';
 import { fetchCartThunk, removeFromCartThunk, updateCartItemThunk } from '@/store/cartSlice';
-import { MOCK_CART } from '@/lib/mockData';
 import { formatCurrency, formatDate } from '@/lib/utils';
 
 export default function CartPage() {
@@ -24,10 +23,7 @@ export default function CartPage() {
 function CartContent() {
   const dispatch = useAppDispatch();
   const router = useRouter();
-  const { cart: apiCart, isLoading } = useAppSelector((s) => s.cart);
-  // Use mock cart as fallback when API is not connected
-  // Replace MOCK_CART with real cart data: dispatch(fetchCartThunk()) populates apiCart
-  const cart = apiCart ?? MOCK_CART;
+  const { cart, isLoading } = useAppSelector((s) => s.cart);
 
   useEffect(() => { dispatch(fetchCartThunk()); }, [dispatch]);
 

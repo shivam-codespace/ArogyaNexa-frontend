@@ -8,8 +8,7 @@ import ProtectedRoute from '@/components/ui/ProtectedRoute';
 import OrderStatusBadge from '@/components/ui/OrderStatusBadge';
 import LoadingSpinner from '@/components/ui/LoadingSpinner';
 import { ToastContainer } from '@/components/ui/Toast';
-import { ordersApi } from '@/lib/api/orders';
-import { MOCK_ORDERS } from '@/lib/mockData';
+import { ordersService } from '@/lib/services/orders.service';
 import { formatCurrency, formatDate } from '@/lib/utils';
 import type { OrderResponse } from '@/types/order';
 
@@ -36,13 +35,9 @@ function OrderDetailContent() {
 
   useEffect(() => {
     if (!uuid) return;
-    ordersApi.getById(uuid)
+    ordersService.getById(uuid)
       .then(({ data }) => setOrder(data.data))
-      .catch(() => {
-        // Fallback to mock data — replace with real API when backend is running
-        const mock = MOCK_ORDERS.find(o => o.uuid === uuid) || MOCK_ORDERS[0];
-        setOrder(mock);
-      })
+      .catch(() => setOrder(null))
       .finally(() => setLoading(false));
   }, [uuid, router]);
 

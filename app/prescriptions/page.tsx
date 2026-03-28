@@ -7,9 +7,8 @@ import ProtectedRoute from '@/components/ui/ProtectedRoute';
 import PrescriptionUploader from '@/components/ui/PrescriptionUploader';
 import LoadingSpinner from '@/components/ui/LoadingSpinner';
 import { ToastContainer, showToast } from '@/components/ui/Toast';
-import api from '@/lib/axios';
+import { prescriptionsService, type PrescriptionItem } from '@/lib/services/articles.service';
 import { formatDate, cn } from '@/lib/utils';
-import { MOCK_PRESCRIPTIONS } from '@/lib/mockData';
 import type { ApiResponse } from '@/types/api';
 
 interface Prescription {
@@ -29,16 +28,17 @@ export default function PrescriptionsPage() {
 }
 
 function PrescriptionsContent() {
-  const [prescriptions, setPrescriptions] = useState<Prescription[]>([]);
+  const [prescriptions, setPrescriptions] = useState<PrescriptionItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [showUpload, setShowUpload] = useState(false);
 
   const fetchPrescriptions = () => {
     setLoading(true);
-    api.get<ApiResponse<Prescription[]>>('/api/v1/prescriptions')
+    prescriptionsService
+      .list()
       .then(({ data }) => setPrescriptions(data.data))
       .catch(() => {
-        setPrescriptions(MOCK_PRESCRIPTIONS as Prescription[]);
+        setPrescriptions([]);
       })
       .finally(() => setLoading(false));
   };

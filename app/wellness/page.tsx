@@ -1,14 +1,15 @@
 ﻿'use client';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Navbar from '@/components/ui/Navbar';
 import Footer from '@/components/ui/Footer';
-import { MOCK_ARTICLES } from '@/lib/mockData';
+import { articlesService, type ArticleItem } from '@/lib/services/articles.service';
+import { imageSelectors, getImagesByCategory } from '@/lib/images';
 
 // Source: stitch/stitch/wellness_education_hub/code.html
-// Replace MOCK_ARTICLES with: GET /api/v1/articles?page=0&size=6 when CMS API is ready
+// Replace with: GET /api/v1/articles?page=0&size=6 when CMS API is ready
 
-// Replace with: GET /api/v1/articles?category=research&page=0&size=3
-const RESEARCH_ARTICLES = MOCK_ARTICLES.slice(0, 3);
+const DEFAULT_RESEARCH_ARTICLES: ArticleItem[] = [];
 
 const LIFESTYLE_CARDS = [
   { bg: 'bg-primary text-white', icon: 'psychology', title: 'Mental Resilience', desc: 'Micro-practices for cognitive decompression in high-stress clinical environments.' },
@@ -16,6 +17,24 @@ const LIFESTYLE_CARDS = [
 ];
 
 export default function WellnessPage() {
+  const [researchArticles, setResearchArticles] = useState<ArticleItem[]>(DEFAULT_RESEARCH_ARTICLES);
+  const [loading, setLoading] = useState(true);
+
+  // Get images for the page
+  const heroImage = imageSelectors.getHeroImage();
+  const researchImages = imageSelectors.getResearchImages();
+  const wellnessImages = imageSelectors.getWellnessImages();
+
+  useEffect(() => {
+    articlesService
+      .list({ page: 0, size: 6 })
+      .then(({ data }) => setResearchArticles(data.data.content.slice(0, 3)))
+      .catch(() => setResearchArticles(DEFAULT_RESEARCH_ARTICLES))
+      .finally(() => setLoading(false));
+  }, []);
+
+  const articles = researchArticles;
+
   return (
     <>
       <Navbar />
@@ -27,7 +46,13 @@ export default function WellnessPage() {
               <div className="text-center text-white/20">
                 <span className="material-symbols-outlined text-[120px]">biotech</span>
               </div>
-              <img className="absolute inset-0 w-full h-full object-cover" alt="Modern clinical laboratory setting with scientific glassware and soft blue ambient lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtYq71OoP7djnbjxEpY_1-iJ3wBpdhrDGJbGOeZBeqH8a-BE7QkzkrSsNGcdhkkxoXoq3_tuR_2MWy3tGqSqFog3CiD8VPuKdJ1AMwSm1uz1PS55m8nmrHvZ1bEOUxE_dqZOf3KuZvvHjdnK3fTXw-bwxPJ69nQbvAWwFKZgkLqWEKz2DK-5Vy9SPfPMYFuGVFTbr0C6pKph3IlE1EAu1X6H4npVoXVO-HcKRL1jGu-5dH_KgdXawtv3t2cG_ZFg5DF_UOfoe3fwo" />
+              {heroImage && (
+                <img 
+                  className="absolute inset-0 w-full h-full object-cover" 
+                  alt={heroImage.alt} 
+                  src={heroImage.src} 
+                />
+              )}
               <div className="absolute inset-0 bg-gradient-to-t from-primary/20 to-transparent" />
             </div>
             <div className="lg:col-span-5 p-12 lg:p-16 flex flex-col justify-center">
@@ -69,26 +94,39 @@ export default function WellnessPage() {
             </Link>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-            {RESEARCH_ARTICLES.map((article) => (
-              <div key={article.title} className="group cursor-pointer">
-                <div className="relative aspect-[4/3] rounded-xl overflow-hidden mb-6 bg-gradient-to-br from-surface-container to-surface-container-high">
-                  <div className="w-full h-full flex items-center justify-center">
-                    <span className="material-symbols-outlined text-6xl text-outline-variant group-hover:scale-110 transition-transform duration-700">science</span>
+            {articles.map((article, index) => {
+              // Cycle through research images for each article
+              const articleImage = researchImages[index % researchImages.length];
+              
+              return (
+                <div key={article.title} className="group cursor-pointer">
+                  <div className="relative aspect-[4/3] rounded-xl overflow-hidden mb-6 bg-gradient-to-br from-surface-container to-surface-container-high">
+                    {articleImage ? (
+                      <img 
+                        src={articleImage.src} 
+                        alt={articleImage.alt}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center">
+                        <span className="material-symbols-outlined text-6xl text-outline-variant group-hover:scale-110 transition-transform duration-700">science</span>
+                      </div>
+                    )}
+                    <div className="absolute top-4 left-4 badge bg-white/90 text-primary text-[10px] uppercase tracking-widest">{article.category}</div>
                   </div>
-                  <div className="absolute top-4 left-4 badge bg-white/90 text-primary text-[10px] uppercase tracking-widest">{article.category}</div>
+                  <div className="flex items-center gap-4 text-xs text-on-surface-variant mb-3 uppercase tracking-tighter">
+                    <span>{article.date}</span>
+                    <span className="w-1 h-1 bg-outline-variant rounded-full" />
+                    <span>{article.readTime}</span>
+                  </div>
+                  <Link href={`/wellness/${article.slug}`} className="font-headline text-xl text-primary mb-3 leading-snug group-hover:text-primary-container transition-colors block">{article.title}</Link>
+                  <p className="text-on-surface-variant text-sm leading-relaxed line-clamp-2 mb-4">{article.excerpt}</p>
+                  <span className="text-[10px] font-bold text-on-tertiary-fixed-variant flex items-center gap-1 uppercase">
+                    <span className="material-symbols-outlined text-sm" style={{ fontVariationSettings: "'FILL' 1" }}>verified</span> Verified Research
+                  </span>
                 </div>
-                <div className="flex items-center gap-4 text-xs text-on-surface-variant mb-3 uppercase tracking-tighter">
-                  <span>{article.date}</span>
-                  <span className="w-1 h-1 bg-outline-variant rounded-full" />
-                  <span>{article.readTime}</span>
-                </div>
-                <Link href={`/wellness/${article.slug}`} className="font-headline text-xl text-primary mb-3 leading-snug group-hover:text-primary-container transition-colors block">{article.title}</Link>
-                <p className="text-on-surface-variant text-sm leading-relaxed line-clamp-2 mb-4">{article.excerpt}</p>
-                <span className="text-[10px] font-bold text-on-tertiary-fixed-variant flex items-center gap-1 uppercase">
-                  <span className="material-symbols-outlined text-sm" style={{ fontVariationSettings: "'FILL' 1" }}>verified</span> Verified Research
-                </span>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
 
@@ -102,6 +140,13 @@ export default function WellnessPage() {
             {/* Large card */}
             <div className="md:col-span-2 md:row-span-2 bg-surface-container-lowest rounded-2xl overflow-hidden p-8 flex flex-col justify-end relative group cursor-pointer shadow-primary-sm">
               <div className="absolute inset-0 bg-gradient-to-br from-primary-fixed/30 to-surface-container-high" />
+              {wellnessImages[0] && (
+                <img 
+                  src={wellnessImages[0].src} 
+                  alt={wellnessImages[0].alt}
+                  className="absolute inset-0 w-full h-full object-cover opacity-20"
+                />
+              )}
               <div className="absolute inset-0 flex items-center justify-center opacity-10">
                 <span className="material-symbols-outlined text-[200px] text-primary">bedtime</span>
               </div>
@@ -116,11 +161,18 @@ export default function WellnessPage() {
             </div>
 
             {/* Side card 1 */}
-            <div className="md:col-span-2 bg-surface-container-lowest rounded-2xl overflow-hidden p-8 flex items-center gap-8 shadow-primary-sm group cursor-pointer">
-              <div className="w-24 h-24 rounded-xl bg-surface-container-low flex items-center justify-center flex-shrink-0">
+            <div className="md:col-span-2 bg-surface-container-lowest rounded-2xl overflow-hidden p-8 flex items-center gap-8 shadow-primary-sm group cursor-pointer relative">
+              {wellnessImages[1] && (
+                <img 
+                  src={wellnessImages[1].src} 
+                  alt={wellnessImages[1].alt}
+                  className="absolute inset-0 w-full h-full object-cover opacity-10"
+                />
+              )}
+              <div className="w-24 h-24 rounded-xl bg-surface-container-low flex items-center justify-center flex-shrink-0 relative z-10">
                 <span className="material-symbols-outlined text-4xl text-secondary">restaurant</span>
               </div>
-              <div>
+              <div className="relative z-10">
                 <span className="section-label text-[10px] text-secondary mb-2 block">Nutrition</span>
                 <h3 className="font-headline text-xl text-primary mb-2">Anti-Inflammatory Kitchen Staples</h3>
                 <p className="text-on-surface-variant text-sm line-clamp-2">The essential pantry audit for long-term metabolic health and lowered systemic inflammation.</p>

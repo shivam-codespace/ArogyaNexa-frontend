@@ -6,8 +6,7 @@ import ProtectedRoute from '@/components/ui/ProtectedRoute';
 import Pagination from '@/components/ui/Pagination';
 import LoadingSpinner from '@/components/ui/LoadingSpinner';
 import { ToastContainer, showToast } from '@/components/ui/Toast';
-import { productsApi } from '@/lib/api/products';
-import { MOCK_PRODUCTS } from '@/lib/mockData';
+import { productsService } from '@/lib/services/products.service';
 import { formatCurrency } from '@/lib/utils';
 import type { ProductResponse } from '@/types/product';
 import type { PagedResponse } from '@/types/api';
@@ -38,17 +37,12 @@ function AdminProductsContent() {
   const fetchProducts = () => {
     setLoading(true);
     const req = search
-      ? productsApi.search({ keyword: search, page, size: 15 })
-      : productsApi.list({ page, size: 15 });
+      ? productsService.search({ keyword: search, page, size: 15 })
+      : productsService.list({ page, size: 15 });
     req
       .then(({ data: res }) => setData(res.data))
       .catch(() => {
-        // Fallback to mock data — replace with real API when backend is running
-        // Source: stitch/stitch/product_management_table/code.html
-        const filtered = search
-          ? MOCK_PRODUCTS.filter(p => p.name.toLowerCase().includes(search.toLowerCase()))
-          : MOCK_PRODUCTS;
-        setData({ content: filtered, page: 0, size: 15, totalElements: filtered.length, totalPages: 1, last: true });
+        setData({ content: [], page: 0, size: 15, totalElements: 0, totalPages: 0, last: true });
       })
       .finally(() => setLoading(false));
   };
@@ -59,7 +53,7 @@ function AdminProductsContent() {
     if (!confirm(`Delete "${name}"?`)) return;
     setDeleting(id);
     try {
-      await productsApi.delete(id);
+      await productsService.delete(id);
       showToast(`${name} deleted`, 'success');
       fetchProducts();
     } catch {

@@ -4,20 +4,10 @@ import AdminSidebar from '@/components/layout/AdminSidebar';
 import ProtectedRoute from '@/components/ui/ProtectedRoute';
 import LoadingSpinner from '@/components/ui/LoadingSpinner';
 import { ToastContainer, showToast } from '@/components/ui/Toast';
-import api from '@/lib/axios';
+import { paymentsService } from '@/lib/services';
 import { formatCurrency, formatDate } from '@/lib/utils';
-import type { ApiResponse, PagedResponse } from '@/types/api';
+import type { PagedResponse } from '@/types/api';
 import type { PaymentResponse } from '@/lib/api/payments';
-
-// Mock payment data — sourced from stitch/stitch/admin_dashboard_overview
-// Replace with: GET /api/v1/payments?page=0&size=20
-const MOCK_PAYMENTS: PaymentResponse[] = [
-  { uuid: 'pay-001', orderUuid: 'ord-001', amount: 142.50, currency: 'INR', paymentMethod: 'RAZORPAY', status: 'SUCCESS', gatewayOrderId: 'order_RX882910', gatewayPaymentId: 'pay_abc123', createdAt: '2024-10-24T11:30:00Z', expiresAt: '2024-10-24T12:30:00Z', paidAt: '2024-10-24T11:30:00Z' },
-  { uuid: 'pay-002', orderUuid: 'ord-002', amount: 89.00, currency: 'INR', paymentMethod: 'RAZORPAY', status: 'SUCCESS', gatewayOrderId: 'order_RX881452', gatewayPaymentId: 'pay_def456', createdAt: '2024-10-18T14:00:00Z', expiresAt: '2024-10-18T15:00:00Z', paidAt: '2024-10-18T14:00:00Z' },
-  { uuid: 'pay-003', orderUuid: 'ord-003', amount: 210.30, currency: 'INR', paymentMethod: 'UPI', status: 'SUCCESS', gatewayOrderId: 'order_RX879901', gatewayPaymentId: 'pay_ghi789', createdAt: '2024-10-02T10:00:00Z', expiresAt: '2024-10-02T11:00:00Z', paidAt: '2024-10-02T10:00:00Z' },
-  { uuid: 'pay-004', orderUuid: 'ord-004', amount: 45.15, currency: 'INR', paymentMethod: 'COD', status: 'INITIATED', gatewayOrderId: 'order_RX875520', createdAt: '2024-09-15T09:00:00Z', expiresAt: '2024-09-15T10:00:00Z' },
-  { uuid: 'pay-005', orderUuid: 'ord-005', amount: 320.00, currency: 'INR', paymentMethod: 'RAZORPAY', status: 'FAILED', gatewayOrderId: 'order_RX870001', failureReason: 'Insufficient funds', createdAt: '2024-09-10T08:00:00Z', expiresAt: '2024-09-10T09:00:00Z' },
-];
 
 const NAV_ITEMS = [
   { href: '/admin/dashboard', icon: 'dashboard', label: 'Overview' },
@@ -49,11 +39,10 @@ function AdminPaymentsContent() {
 
   useEffect(() => {
     setLoading(true);
-    api.get<ApiResponse<PagedResponse<PaymentResponse>>>('/api/v1/payments', { params: { page: 0, size: 20 } })
+    paymentsService.list({ page: 0, size: 20 })
       .then(({ data: res }) => setData(res.data))
       .catch(() => {
-        // Fallback to mock data — replace with real API when backend is running
-        setData({ content: MOCK_PAYMENTS, page: 0, size: 20, totalElements: MOCK_PAYMENTS.length, totalPages: 1, last: true });
+        setData({ content: [], page: 0, size: 20, totalElements: 0, totalPages: 0, last: true });
       })
       .finally(() => setLoading(false));
   }, []);
@@ -62,7 +51,7 @@ function AdminPaymentsContent() {
     if (!confirm('Initiate full refund for this payment?')) return;
     setRefunding(uuid);
     try {
-      await api.post('/api/v1/payments/refund', { paymentUuid: uuid, reason: 'Admin initiated refund' });
+      await paymentsService.refund(uuid, 'Admin initiated refund');
       showToast('Refund initiated successfully', 'success');
     } catch {
       showToast('Failed to initiate refund', 'error');

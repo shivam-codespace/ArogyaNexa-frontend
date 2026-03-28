@@ -1,8 +1,10 @@
 ﻿'use client';
+import { useEffect, useState } from 'react';
 import AdminSidebar from '@/components/layout/AdminSidebar';
 import ProtectedRoute from '@/components/ui/ProtectedRoute';
 import { ToastContainer } from '@/components/ui/Toast';
-import { MOCK_CRM_PIPELINE, MOCK_CRM_ACTIVITIES } from '@/lib/mockData';
+import { staticService } from '@/lib/services';
+import type { CrmPipelineStage, CrmActivity } from '@/types/mockData';
 
 // Source: stitch/stitch/sales_crm_dashboard/code.html
 // Replace MOCK_CRM_PIPELINE with: GET /api/v1/crm/pipeline when CRM module is ready
@@ -15,16 +17,11 @@ const NAV_ITEMS = [
   { href: '/pharmacist/prescriptions', icon: 'medical_services', label: 'Clinical Review' },
   { href: '/admin/logistics', icon: 'local_shipping', label: 'Logistics' },
 ];
-
-// Replace with: GET /api/v1/crm/pipeline
-const FUNNEL_STAGES = MOCK_CRM_PIPELINE.map(s => ({
   label: s.label, count: s.count.toLocaleString('en-IN'),
   growth: s.growth, growthColor: s.positive ? 'text-secondary' : 'text-error',
   width: s.width, barColor: s.positive ? 'bg-primary/80' : 'bg-primary/40',
 }));
 
-// Replace with: GET /api/v1/crm/activities?page=0&size=10
-const ACTIVITIES = MOCK_CRM_ACTIVITIES;
 
 const ALERTS = [
   { icon: 'insights', color: 'text-secondary', bg: 'bg-secondary-container/20', title: 'Market Shift Alert', desc: 'Bulk pricing in the South has dropped 4%. Adjust proposals.' },
@@ -41,6 +38,30 @@ export default function CRMPage() {
 }
 
 function CRMContent() {
+  const [pipeline, setPipeline] = useState<CrmPipelineStage[]>([]);
+  const [activities, setActivities] = useState<CrmActivity[]>([]);
+
+  useEffect(() => {
+    staticService.getCrmPipeline()
+      .then(({ data }) => setPipeline(data.data))
+      .catch(() => setPipeline([]));
+
+    staticService.getCrmActivities()
+      .then(({ data }) => setActivities(data.data))
+      .catch(() => setActivities([]));
+  }, []);
+
+  const FUNNEL_STAGES = pipeline.map(s => ({
+    label: s.label,
+    count: s.count.toLocaleString('en-IN'),
+    growth: s.growth,
+    growthColor: s.positive ? 'text-secondary' : 'text-error',
+    width: s.width,
+    barColor: s.positive ? 'bg-primary/80' : 'bg-primary/40',
+  }));
+
+  const ACTIVITIES = activities;
+
   return (
     <>
       <AdminSidebar title="ArogyaNexa" subtitle="Operational Excellence" navItems={NAV_ITEMS} />

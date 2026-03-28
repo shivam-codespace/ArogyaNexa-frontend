@@ -3,6 +3,7 @@ import Link from 'next/link';
 import AdminSidebar from '@/components/layout/AdminSidebar';
 import ProtectedRoute from '@/components/ui/ProtectedRoute';
 import { ToastContainer } from '@/components/ui/Toast';
+import { imageSelectors, getImagesByCategory } from '@/lib/images';
 
 const NAV_ITEMS = [
   { href: '/admin/content', icon: 'edit_note', label: 'Content Hub' },
@@ -47,6 +48,11 @@ export default function ContentEditorPage() {
 }
 
 function ContentEditorContent() {
+  // Get images for the content sections
+  const researchImages = imageSelectors.getResearchImages();
+  const supplementImages = imageSelectors.getSupplementImages();
+  const profileImages = imageSelectors.getProfileImages();
+
   return (
     <>
       <AdminSidebar title="ArogyaNexa" subtitle="Operational Excellence" navItems={NAV_ITEMS} />
@@ -164,27 +170,52 @@ function ContentEditorContent() {
                   <a className="section-label text-[10px] text-primary hover:underline underline-offset-8" href="/wellness">View all (14)</a>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                  {PENDING_REVIEWS.map((article) => (
-                    <div key={article.title} className="card p-6 hover:shadow-primary-md transition-all duration-300 group">
-                      <div className="w-full h-40 bg-gradient-to-br from-surface-container to-surface-container-high rounded-lg mb-6 flex items-center justify-center">
-                        <span className="material-symbols-outlined text-5xl text-outline-variant group-hover:scale-110 transition-transform duration-500">article</span>
-                      </div>
-                      <div className="flex gap-2 mb-4">
-                        <span className="badge bg-tertiary/10 text-tertiary text-[9px]">{article.category}</span>
-                        <span className="badge bg-secondary/10 text-secondary text-[9px]">{article.status}</span>
-                      </div>
-                      <h4 className="font-headline text-xl text-primary mb-3 leading-snug">{article.title}</h4>
-                      <div className="flex items-center justify-between pt-5 border-t border-outline-variant/10">
-                        <div className="flex items-center gap-2">
-                          <div className="w-8 h-8 rounded-full clinical-gradient flex items-center justify-center text-white text-xs font-bold">
-                            {article.author.split(' ').map(n => n[0]).join('').slice(0, 2)}
-                          </div>
-                          <span className="text-xs font-medium text-on-surface-variant">{article.author}</span>
+                  {PENDING_REVIEWS.map((article, index) => {
+                    // Cycle through different image categories for variety
+                    const imageCategories = [researchImages, supplementImages, researchImages];
+                    const categoryImages = imageCategories[index % imageCategories.length];
+                    const articleImage = categoryImages[index % categoryImages.length];
+                    
+                    return (
+                      <div key={article.title} className="card p-6 hover:shadow-primary-md transition-all duration-300 group">
+                        <div className="w-full h-40 bg-gradient-to-br from-surface-container to-surface-container-high rounded-lg mb-6 flex items-center justify-center overflow-hidden relative">
+                          {articleImage ? (
+                            <img 
+                              src={articleImage.src} 
+                              alt={articleImage.alt}
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            />
+                          ) : (
+                            <span className="material-symbols-outlined text-5xl text-outline-variant group-hover:scale-110 transition-transform duration-500">article</span>
+                          )}
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
                         </div>
-                        <span className="material-symbols-outlined text-outline group-hover:text-primary transition-colors">edit_square</span>
+                        <div className="flex gap-2 mb-4">
+                          <span className="badge bg-tertiary/10 text-tertiary text-[9px]">{article.category}</span>
+                          <span className="badge bg-secondary/10 text-secondary text-[9px]">{article.status}</span>
+                        </div>
+                        <h4 className="font-headline text-xl text-primary mb-3 leading-snug">{article.title}</h4>
+                        <div className="flex items-center justify-between pt-5 border-t border-outline-variant/10">
+                          <div className="flex items-center gap-2">
+                            {/* Use profile images for authors */}
+                            {profileImages[index % profileImages.length] ? (
+                              <img 
+                                src={profileImages[index % profileImages.length].src}
+                                alt={profileImages[index % profileImages.length].alt}
+                                className="w-8 h-8 rounded-full object-cover"
+                              />
+                            ) : (
+                              <div className="w-8 h-8 rounded-full clinical-gradient flex items-center justify-center text-white text-xs font-bold">
+                                {article.author.split(' ').map(n => n[0]).join('').slice(0, 2)}
+                              </div>
+                            )}
+                            <span className="text-xs font-medium text-on-surface-variant">{article.author}</span>
+                          </div>
+                          <span className="material-symbols-outlined text-outline group-hover:text-primary transition-colors">edit_square</span>
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
 

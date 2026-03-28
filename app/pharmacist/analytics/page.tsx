@@ -1,8 +1,12 @@
 'use client';
+import { useEffect, useState } from 'react';
 import ProtectedRoute from '@/components/ui/ProtectedRoute';
 import PharmacistSidebar from '@/components/layout/PharmacistSidebar';
 import { ToastContainer } from '@/components/ui/Toast';
-import { MOCK_PRESCRIPTIONS, MOCK_ORDERS, MOCK_LOW_STOCK } from '@/lib/mockData';
+import { ordersService, prescriptionsService, staticService } from '@/lib/services';
+import type { LowStockItem } from '@/types/mockData';
+import type { PrescriptionItem } from '@/lib/services/articles.service';
+import type { OrderResponse } from '@/types/order';
 
 // Replace all MOCK_* with real API calls when backend is running:
 // GET /api/v1/prescriptions/stats, GET /api/v1/orders/stats, GET /api/v1/products/stock-summary
@@ -16,18 +20,47 @@ export default function PharmacistAnalyticsPage() {
 }
 
 function AnalyticsContent() {
-  const totalRx = MOCK_PRESCRIPTIONS.length;
-  const approvedRx = MOCK_PRESCRIPTIONS.filter(p => p.status === 'APPROVED').length;
-  const rejectedRx = MOCK_PRESCRIPTIONS.filter(p => p.status === 'REJECTED').length;
-  const pendingRx = MOCK_PRESCRIPTIONS.filter(p => p.status === 'PENDING').length;
+  const [prescriptions, setPrescriptions] = useState<PrescriptionItem[]>([]);
+  const [orders, setOrders] = useState<OrderResponse[]>([]);
+  const [lowStock, setLowStock] = useState<LowStockItem[]>([]);
+
+  useEffect(() => {
+    Promise.allSettled([
+      prescriptionsService.list(),
+      ordersService.list({ page: 0, size: 100 }),
+      staticService.getLowStock(),
+    ]).then(([presRes, ordersRes, stockRes]) => {
+      if (presRes.status === 'fulfilled') {
+        setPrescriptions(presRes.value.data.data);
+      } else {
+        setPrescriptions([]);
+      }
+      if (ordersRes.status === 'fulfilled') {
+        setOrders(ordersRes.value.data.data.content);
+      } else {
+        setOrders([]);
+      }
+      if (stockRes.status === 'fulfilled') {
+        setLowStock(stockRes.value.data.data);
+      } else {
+        setLowStock([]);
+      }
+    });
+
+  }, []);
+
+  const totalRx = prescriptions.length;
+  const approvedRx = prescriptions.filter(p => p.status === 'APPROVED').length;
+  const rejectedRx = prescriptions.filter(p => p.status === 'REJECTED').length;
+  const pendingRx = prescriptions.filter(p => p.status === 'PENDING').length;
   const approvalRate = totalRx > 0 ? Math.round((approvedRx / totalRx) * 100) : 0;
 
-  const totalOrders = MOCK_ORDERS.length;
-  const rxOrders = MOCK_ORDERS.filter(o => o.requiresPrescription).length;
-  const verifiedOrders = MOCK_ORDERS.filter(o => o.prescriptionVerified).length;
+  const totalOrders = orders.length;
+  const rxOrders = orders.filter(o => o.requiresPrescription).length;
+  const verifiedOrders = orders.filter(o => o.prescriptionVerified).length;
 
-  const criticalStock = MOCK_LOW_STOCK.filter(s => s.level === 'critical').length;
-  const warningStock = MOCK_LOW_STOCK.filter(s => s.level === 'warning').length;
+  const criticalStock = lowStock.filter(s => s.level === 'critical').length;
+  const warningStock = lowStock.filter(s => s.level === 'warning').length;
 
   const weeklyData = [
     { day: 'Mon', approved: 8, rejected: 1 },
@@ -143,7 +176,7 @@ function AnalyticsContent() {
           <div className="card p-8">
             <h3 className="font-headline text-xl text-primary mb-6">Inventory Health Summary</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {MOCK_LOW_STOCK.map((item) => (
+              {lowStock.map((item) => (
                 <div key={item.name} className="bg-surface-container-low rounded-xl p-5">
                   <div className="flex justify-between items-start mb-3">
                     <p className="text-sm font-semibold text-on-surface">{item.name}</p>

@@ -7,7 +7,7 @@ import LoadingSpinner from '@/components/ui/LoadingSpinner';
 import { ToastContainer, showToast } from '@/components/ui/Toast';
 import api from '@/lib/axios';
 import { formatDate } from '@/lib/utils';
-import { MOCK_USERS } from '@/lib/mockData';
+import { staticService } from '@/lib/services/static.service';
 import type { ApiResponse, PagedResponse } from '@/types/api';
 import type { UserProfileResponse } from '@/types/auth';
 
@@ -35,10 +35,34 @@ function AdminUsersContent() {
 
   useEffect(() => {
     setLoading(true);
-    api.get<ApiResponse<PagedResponse<UserProfileResponse>>>('/api/v1/users', { params: { page, size: 15, search: search || undefined } })
-      .then(({ data: res }) => setData(res.data))
-      .catch(() => setData(null))
-      .finally(() => setLoading(false));
+
+    async function loadUsers() {
+      try {
+        const { data: res } = await api.get<ApiResponse<PagedResponse<UserProfileResponse>>>('/api/v1/users', {
+          params: { page, size: 15, search: search || undefined },
+        });
+        setData(res.data);
+      } catch {
+        try {
+          const { data: res } = await staticService.getUsers({ page, size: 15, search: search || undefined });
+          const users = res.data;
+          setData({
+            content: users,
+            page,
+            size: 15,
+            totalElements: users.length,
+            totalPages: Math.ceil(users.length / 15),
+            last: true,
+          });
+        } catch {
+          setData(null);
+        }
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    loadUsers();
   }, [page, search]);
 
   const handleRoleChange = async (uuid: string, role: string) => {
@@ -50,9 +74,8 @@ function AdminUsersContent() {
     }
   };
 
-  // Demo users for when API isn't connected — sourced from stitch/stitch/superadmin_dashboard
-  // Replace with real API: GET /api/v1/users?page=0&size=15
-  const users = data?.content ?? (MOCK_USERS as unknown as UserProfileResponse[]);
+  // Demo users for when API isn't connected — now sourced through the shared static service
+  const users = data?.content ?? [];
 
   return (
     <>

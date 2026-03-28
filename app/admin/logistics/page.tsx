@@ -3,9 +3,8 @@ import { useEffect, useState } from 'react';
 import AdminSidebar from '@/components/layout/AdminSidebar';
 import ProtectedRoute from '@/components/ui/ProtectedRoute';
 import { ToastContainer } from '@/components/ui/Toast';
-import api from '@/lib/axios';
-import { MOCK_SHIPMENT_EXCEPTIONS } from '@/lib/mockData';
-import type { ApiResponse } from '@/types/api';
+import { staticService } from '@/lib/services';
+import type { ShipmentException } from '@/types/mockData';
 
 // Source: stitch/stitch/logistics_shipping_dashboard/code.html
 // Replace MOCK_SHIPMENT_EXCEPTIONS with: GET /api/v1/shipments?status=EXCEPTION&page=0&size=10
@@ -18,18 +17,7 @@ const NAV_ITEMS = [
   { href: '/admin/crm', icon: 'groups', label: 'CRM' },
 ];
 
-interface ShipmentException {
-  trackingId: string;
-  destination: string;
-  facility: string;
-  status: string;
-  statusColor: string;
-  issue: string;
-  action: string;
-}
-
 // Replace with: GET /api/v1/shipments?status=EXCEPTION&page=0&size=10
-const DEMO_EXCEPTIONS = MOCK_SHIPMENT_EXCEPTIONS;
 
 const CARRIERS = [
   { code: 'FD', name: 'FedEx Health', reliability: '98.2%', ok: true },
@@ -47,11 +35,18 @@ export default function LogisticsPage() {
 
 function LogisticsContent() {
   const [activeShipments, setActiveShipments] = useState(1428);
+  const [exceptions, setExceptions] = useState<ShipmentException[]>([]);
 
   useEffect(() => {
-    api.get<ApiResponse<{ total: number }>>('/api/v1/shipments/stats').then(({ data }) => {
-      if (data.data?.total) setActiveShipments(data.data.total);
-    }).catch(() => {});
+    staticService.getShipmentStats()
+      .then(({ data }) => {
+        if (data.data?.totalShipments) setActiveShipments(data.data.totalShipments);
+      })
+      .catch(() => {});
+
+    staticService.getShipmentExceptions()
+      .then(({ data }) => setExceptions(data.data))
+      .catch(() => setExceptions([]));
   }, []);
 
   return (
@@ -179,7 +174,7 @@ function LogisticsContent() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-outline-variant/5">
-                  {DEMO_EXCEPTIONS.map((ex) => (
+                  {exceptions.map((ex) => (
                     <tr key={ex.trackingId} className="hover:bg-surface-container-low/50 transition-colors">
                       <td className="px-8 py-5 font-mono text-xs text-primary">{ex.trackingId}</td>
                       <td className="px-8 py-5">

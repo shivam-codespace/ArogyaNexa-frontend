@@ -58,6 +58,12 @@
     -webkit-backdrop-filter: blur(12px);
   }
 
+  .glass-effect {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
   .clinical-gradient {
     background: linear-gradient(135deg, #004182 0%, #0058ac 100%);
   }
@@ -112,6 +118,15 @@
   .animate-delay-300 { animation-delay: 300ms; }
   .animate-delay-400 { animation-delay: 400ms; }
   .animate-delay-500 { animation-delay: 500ms; }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
 
   .opacity-0-init { opacity: 0; }
 }

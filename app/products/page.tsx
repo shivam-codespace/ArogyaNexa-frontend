@@ -8,8 +8,7 @@ import ProductCard from '@/components/ui/ProductCard';
 import Pagination from '@/components/ui/Pagination';
 import { ProductCardSkeleton } from '@/components/ui/LoadingSpinner';
 import { ToastContainer } from '@/components/ui/Toast';
-import { productsApi } from '@/lib/api/products';
-import { MOCK_PRODUCTS } from '@/lib/mockData';
+import { productsService } from '@/lib/services/products.service';
 import type { ProductResponse } from '@/types/product';
 import type { PagedResponse } from '@/types/api';
 import { cn } from '@/lib/utils';
@@ -50,15 +49,10 @@ function ProductsContent() {
       if (dosageForm) params.dosageForm = dosageForm;
       if (prescriptionRequired) params.prescriptionRequired = prescriptionRequired === 'true';
 
-      const { data: res } = await productsApi.search(params as Parameters<typeof productsApi.search>[0]);
+      const { data: res } = await productsService.search(params as Parameters<typeof productsService.search>[0]);
       setData(res.data);
     } catch {
-      // Fallback to mock data — replace with real API when backend is running
-      const filtered = MOCK_PRODUCTS.filter(p =>
-        !keyword || p.name.toLowerCase().includes(keyword.toLowerCase()) ||
-        p.saltComposition.toLowerCase().includes(keyword.toLowerCase())
-      );
-      setData({ content: filtered, page: 0, size: 12, totalElements: filtered.length, totalPages: 1, last: true });
+      setData({ content: [], page: 0, size: 12, totalElements: 0, totalPages: 0, last: true });
     } finally {
       setLoading(false);
     }

@@ -4,10 +4,11 @@ import ProtectedRoute from '@/components/ui/ProtectedRoute';
 import LoadingSpinner from '@/components/ui/LoadingSpinner';
 import { ToastContainer, showToast } from '@/components/ui/Toast';
 import PharmacistSidebar from '@/components/layout/PharmacistSidebar';
-import { productsApi } from '@/lib/api/products';
-import { MOCK_PRODUCTS, MOCK_LOW_STOCK } from '@/lib/mockData';
+import { productsService } from '@/lib/services/products.service';
+import { staticService } from '@/lib/services/static.service';
 import { formatCurrency, cn } from '@/lib/utils';
 import type { ProductResponse } from '@/types/product';
+import type { LowStockItem } from '@/types/mockData';
 
 export default function PharmacistInventoryPage() {
   return (
@@ -19,15 +20,20 @@ export default function PharmacistInventoryPage() {
 
 function InventoryContent() {
   const [products, setProducts] = useState<ProductResponse[]>([]);
+  const [lowStock, setLowStock] = useState<LowStockItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
   const [filter, setFilter] = useState<'ALL' | 'LOW' | 'RX' | 'OTC'>('ALL');
 
   useEffect(() => {
-    productsApi.list({ page: 0, size: 50 })
+    productsService.list({ page: 0, size: 50 })
       .then(({ data }) => setProducts(data.data.content))
-      .catch(() => setProducts(MOCK_PRODUCTS))
+      .catch(() => setProducts([]))
       .finally(() => setLoading(false));
+
+    staticService.getLowStock()
+      .then(({ data }) => setLowStock(data.data))
+      .catch(() => setLowStock([]));
   }, []);
 
   const filtered = products.filter((p) => {
@@ -69,11 +75,11 @@ function InventoryContent() {
 
         <div className="p-8 max-w-7xl mx-auto space-y-6">
           {/* Alert strip */}
-          {MOCK_LOW_STOCK.filter(s => s.level === 'critical').length > 0 && (
+          {lowStock.filter(s => s.level === 'critical').length > 0 && (
             <div className="bg-error-container/20 border border-error/20 rounded-xl p-4 flex items-center gap-3">
               <span className="material-symbols-outlined text-error">warning</span>
               <p className="text-sm text-error font-medium">
-                {MOCK_LOW_STOCK.filter(s => s.level === 'critical').length} items at critical stock level — reorder required.
+                {lowStock.filter(s => s.level === 'critical').length} items at critical stock level — reorder required.
               </p>
             </div>
           )}

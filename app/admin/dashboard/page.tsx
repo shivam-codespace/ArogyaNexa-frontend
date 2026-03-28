@@ -5,11 +5,10 @@ import Navbar from '@/components/ui/Navbar';
 import AdminSidebar from '@/components/layout/AdminSidebar';
 import ProtectedRoute from '@/components/ui/ProtectedRoute';
 import { ToastContainer } from '@/components/ui/Toast';
-import { ordersApi } from '@/lib/api/orders';
-import { productsApi } from '@/lib/api/products';
-import { MOCK_ADMIN_METRICS, MOCK_RECENT_ORDERS, MOCK_LOW_STOCK } from '@/lib/mockData';
+import { ordersService, productsService, staticService } from '@/lib/services';
 import { formatCurrency } from '@/lib/utils';
 import type { OrderResponse } from '@/types/order';
+import type { AdminMetrics } from '@/types/mockData';
 
 const NAV_ITEMS = [
   { href: '/admin/dashboard', icon: 'dashboard', label: 'Overview', roles: ['ADMIN', 'SUPER_ADMIN'] },
@@ -34,21 +33,32 @@ function AdminDashboardContent() {
   const [recentOrders, setRecentOrders] = useState<OrderResponse[]>([]);
   const [totalProducts, setTotalProducts] = useState(0);
   const [pendingOrders, setPendingOrders] = useState(0);
+  const [metricsData, setMetricsData] = useState<AdminMetrics | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
-    ordersApi.list({ page: 0, size: 5 }).then(({ data }) => {
-      setRecentOrders(data.data.content);
-      setPendingOrders(data.data.content.filter(o => o.status === 'PENDING_PRESCRIPTION' || o.status === 'CREATED').length);
-    }).catch(() => {
-      // Fallback: replace with real API when backend is running
-      setPendingOrders(MOCK_ADMIN_METRICS.pendingPrescriptions);
-    });
-    productsApi.list({ page: 0, size: 1 }).then(({ data }) => {
-      setTotalProducts(data.data.totalElements);
-    }).catch(() => {
-      setTotalProducts(248); // Replace with real API
-    });
+    ordersService.list({ page: 0, size: 5 })
+      .then(({ data }) => {
+        const orders = data.data.content;
+        setRecentOrders(orders);
+        setPendingOrders(orders.filter(o => o.status === 'PENDING_PRESCRIPTION' || o.status === 'CREATED').length);
+      })
+      .catch(() => {
+        setRecentOrders([]);
+        setPendingOrders(0);
+      });
+
+    productsService.list({ page: 0, size: 1 })
+      .then(({ data }) => {
+        setTotalProducts(data.data.totalElements);
+      })
+      .catch(() => {
+        setTotalProducts(0);
+      });
+
+    staticService.getAdminMetrics()
+      .then(({ data }) => setMetricsData(data.data))
+      .catch(() => setMetricsData(null));
   }, []);
 
   // Mini sparkline canvas
@@ -76,10 +86,10 @@ function AdminDashboardContent() {
   }, []);
 
   const metrics = [
-    { icon: 'payments', label: 'Total Sales (Daily)', value: `₹${MOCK_ADMIN_METRICS.totalSalesDaily.toLocaleString('en-IN')}`, badge: '+12.5%', badgeColor: 'bg-tertiary-fixed text-tertiary' },
-    { icon: 'shopping_cart', label: 'Active Orders', value: String(pendingOrders || MOCK_ADMIN_METRICS.activeOrders), badge: 'Stable', badgeColor: 'bg-surface-container text-outline' },
-    { icon: 'medical_services', label: 'Pending Review', value: String(MOCK_ADMIN_METRICS.pendingPrescriptions), badge: 'Action Required', badgeColor: 'bg-error-container text-error' },
-    { icon: 'warning', label: 'Stock Alerts', value: `${MOCK_ADMIN_METRICS.stockAlerts} Items`, badge: `${MOCK_ADMIN_METRICS.stockAlertsCritical} Critical`, badgeColor: 'bg-amber-100 text-amber-700' },
+    { icon: 'payments', label: 'Total Sales (Daily)', value: `₹${metricsData?.totalSalesDaily.toLocaleString('en-IN') ?? '0'}`, badge: '+12.5%', badgeColor: 'bg-tertiary-fixed text-tertiary' },
+    { icon: 'shopping_cart', label: 'Active Orders', value: String(pendingOrders || metricsData?.activeOrders || 0), badge: 'Stable', badgeColor: 'bg-surface-container text-outline' },
+    { icon: 'medical_services', label: 'Pending Review', value: String(metricsData?.pendingPrescriptions ?? 0), badge: 'Action Required', badgeColor: 'bg-error-container text-error' },
+    { icon: 'warning', label: 'Stock Alerts', value: `${metricsData?.stockAlerts ?? 0} Items`, badge: `${metricsData?.stockAlertsCritical ?? 0} Critical`, badgeColor: 'bg-amber-100 text-amber-700' },
   ];
 
   return (

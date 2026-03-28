@@ -4,19 +4,12 @@ import { Eye } from 'lucide-react';
 import ProtectedRoute from '@/components/ui/ProtectedRoute';
 import LoadingSpinner from '@/components/ui/LoadingSpinner';
 import { ToastContainer, showToast } from '@/components/ui/Toast';
-import api from '@/lib/axios';
 import { formatDate, cn } from '@/lib/utils';
-import { MOCK_PRESCRIPTIONS } from '@/lib/mockData';
+import { prescriptionsService, type PrescriptionItem } from '@/lib/services/articles.service';
 import PharmacistSidebar from '@/components/layout/PharmacistSidebar';
 import type { ApiResponse } from '@/types/api';
 
-interface Prescription {
-  id: string;
-  status: 'PENDING' | 'APPROVED' | 'REJECTED';
-  fileUrl: string;
-  notes?: string;
-  createdAt: string;
-}
+type Prescription = PrescriptionItem;
 
 export default function PharmacistPrescriptionsPage() {
   return (
@@ -33,23 +26,41 @@ function PharmacistDashboard() {
   const [activeTab, setActiveTab] = useState<'PENDING' | 'APPROVED' | 'REJECTED'>('PENDING');
   const [selected, setSelected] = useState<Prescription | null>(null);
   const [notes, setNotes] = useState('');
+  const [summary, setSummary] = useState({ pending: 0, approved: 0, rejected: 0, total: 0 });
 
   const fetchPrescriptions = (status: string) => {
     setLoading(true);
-    api.get<ApiResponse<Prescription[]>>(`/api/v1/prescriptions?status=${status}`)
+    prescriptionsService
+      .list({ status })
       .then(({ data }) => setPrescriptions(data.data))
-      .catch(() => {
-        setPrescriptions(MOCK_PRESCRIPTIONS.filter(p => p.status === status) as Prescription[]);
-      })
+      .catch(() => setPrescriptions([]))
       .finally(() => setLoading(false));
   };
 
   useEffect(() => { fetchPrescriptions(activeTab); }, [activeTab]);
 
+  useEffect(() => {
+    prescriptionsService.list()
+      .then(({ data }) => {
+        const all = data.data;
+        setSummary({
+          total: all.length,
+          pending: all.filter((p) => p.status === 'PENDING').length,
+          approved: all.filter((p) => p.status === 'APPROVED').length,
+          rejected: all.filter((p) => p.status === 'REJECTED').length,
+        });
+      })
+      .catch(() => setSummary({ pending: 0, approved: 0, rejected: 0, total: 0 }));
+  }, []);
+
   const handleAction = async (id: string, action: 'approve' | 'reject') => {
     setProcessing(id);
     try {
-      await api.put(`/api/v1/prescriptions/${id}/${action}`);
+      if (action === 'approve') {
+        await prescriptionsService.approve(id);
+      } else {
+        await prescriptionsService.reject(id);
+      }
       showToast(`Prescription ${action}d successfully`, 'success');
       fetchPrescriptions(activeTab);
       setSelected(null);
@@ -61,10 +72,10 @@ function PharmacistDashboard() {
   };
 
   const stats = [
-    { label: 'Pending Review', value: MOCK_PRESCRIPTIONS.filter(p => p.status === 'PENDING').length, icon: 'pending_actions', color: 'text-amber-600', bg: 'bg-amber-50', badge: '4 Urgent', badgeColor: 'bg-secondary-container text-on-secondary-container' },
-    { label: 'Approved Today', value: MOCK_PRESCRIPTIONS.filter(p => p.status === 'APPROVED').length, icon: 'check_circle', color: 'text-tertiary', bg: 'bg-tertiary-fixed/30', badge: '12 Pending', badgeColor: 'bg-surface-container text-on-surface-variant' },
-    { label: 'Rejected', value: MOCK_PRESCRIPTIONS.filter(p => p.status === 'REJECTED').length, icon: 'cancel', color: 'text-error', bg: 'bg-error-container/30', badge: null, badgeColor: '' },
-    { label: 'Total Processed', value: MOCK_PRESCRIPTIONS.length, icon: 'assignment_turned_in', color: 'text-primary', bg: 'bg-primary-fixed/30', badge: null, badgeColor: '' },
+    { label: 'Pending Review', value: summary.pending, icon: 'pending_actions', color: 'text-amber-600', bg: 'bg-amber-50', badge: '4 Urgent', badgeColor: 'bg-secondary-container text-on-secondary-container' },
+    { label: 'Approved Today', value: summary.approved, icon: 'check_circle', color: 'text-tertiary', bg: 'bg-tertiary-fixed/30', badge: '12 Pending', badgeColor: 'bg-surface-container text-on-surface-variant' },
+    { label: 'Rejected', value: summary.rejected, icon: 'cancel', color: 'text-error', bg: 'bg-error-container/30', badge: null, badgeColor: '' },
+    { label: 'Total Processed', value: summary.total, icon: 'assignment_turned_in', color: 'text-primary', bg: 'bg-primary-fixed/30', badge: null, badgeColor: '' },
   ];
 
   return (

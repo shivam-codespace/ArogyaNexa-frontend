@@ -1,4 +1,5 @@
 ﻿'use client';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import ProtectedRoute from '@/components/ui/ProtectedRoute';
@@ -8,7 +9,8 @@ import { clearAuth } from '@/store/authSlice';
 import { authApi } from '@/lib/api/auth';
 import { useRouter } from 'next/navigation';
 import { cn } from '@/lib/utils';
-import { MOCK_PLATFORM_EVENTS } from '@/lib/mockData';
+import { staticService } from '@/lib/services/static.service';
+import type { PlatformEvent } from '@/types/mockData';
 
 // Source: stitch/stitch/superadmin_dashboard/code.html
 // Replace MOCK_PLATFORM_EVENTS with: GET /api/v1/admin/platform-events when audit log API is ready
@@ -24,9 +26,6 @@ const NAV_ITEMS = [
   { href: '/admin/users', icon: 'settings', label: 'Settings' },
 ];
 
-// Replace with: GET /api/v1/admin/platform-events
-const PLATFORM_EVENTS = MOCK_PLATFORM_EVENTS;
-
 export default function SuperAdminPage() {
   return (
     <ProtectedRoute requiredRole="SUPER_ADMIN">
@@ -39,6 +38,14 @@ function SuperAdminContent() {
   const pathname = usePathname();
   const dispatch = useAppDispatch();
   const router = useRouter();
+  const [platformEvents, setPlatformEvents] = useState<PlatformEvent[]>([]);
+
+  useEffect(() => {
+    staticService
+      .getPlatformEvents()
+      .then(({ data }) => setPlatformEvents(data.data))
+      .catch(() => setPlatformEvents([]));
+  }, []);
 
   const handleLogout = async () => {
     try { await authApi.logout(); } catch { /* ignore */ }
@@ -232,7 +239,7 @@ function SuperAdminContent() {
         <footer className="mt-12">
           <h4 className="section-label text-[10px] mb-6">Recent Platform Events</h4>
           <div className="space-y-3">
-            {PLATFORM_EVENTS.map(event => (
+            {platformEvents.map(event => (
               <div key={event.title} className="flex items-center justify-between p-4 bg-surface-container-low rounded-xl">
                 <div className="flex items-center gap-4">
                   <div className={`w-2 h-2 rounded-full ${event.color}`} />

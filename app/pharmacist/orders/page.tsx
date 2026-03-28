@@ -5,8 +5,7 @@ import ProtectedRoute from '@/components/ui/ProtectedRoute';
 import LoadingSpinner from '@/components/ui/LoadingSpinner';
 import { ToastContainer, showToast } from '@/components/ui/Toast';
 import PharmacistSidebar from '@/components/layout/PharmacistSidebar';
-import { ordersApi } from '@/lib/api/orders';
-import { MOCK_ORDERS } from '@/lib/mockData';
+import { ordersService } from '@/lib/services/orders.service';
 import { formatCurrency, formatDate, cn } from '@/lib/utils';
 import type { OrderResponse } from '@/types/order';
 
@@ -35,9 +34,9 @@ function OrdersContent() {
   const [processing, setProcessing] = useState<string | null>(null);
 
   useEffect(() => {
-    ordersApi.list({ page: 0, size: 20 })
+    ordersService.list({ page: 0, size: 20 })
       .then(({ data }) => setOrders(data.data.content))
-      .catch(() => setOrders(MOCK_ORDERS))
+      .catch(() => setOrders([]))
       .finally(() => setLoading(false));
   }, []);
 

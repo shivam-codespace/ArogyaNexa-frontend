@@ -1,7 +1,7 @@
 'use client';
-import Image from 'next/image';
 import Link from 'next/link';
 import { AlertTriangle, FileText } from 'lucide-react';
+import FallbackImage from '@/components/ui/FallbackImage';
 import { useAppDispatch } from '@/hooks/useAppDispatch';
 import { useAuth } from '@/hooks/useAuth';
 import { addToCartThunk } from '@/store/cartSlice';
@@ -39,15 +39,13 @@ export default function ProductCard({ product, className }: ProductCardProps) {
     <Link href={`/products/${product.id}`} className={cn('group card block overflow-hidden', className)}>
       {/* Image */}
       <div className="relative aspect-[4/3] bg-surface-container-low overflow-hidden">
-        {product.mainImageUrl ? (
-          <Image
-            src={product.mainImageUrl}
-            alt={product.name}
-            fill
-            className="object-cover group-hover:scale-105 transition-transform duration-500"
-            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-          />
-        ) : (
+        <FallbackImage
+          src={product.mainImageUrl}
+          alt={product.name}
+          fill
+          className="object-cover group-hover:scale-105 transition-transform duration-500"
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+        />
           <div className="w-full h-full flex items-center justify-center">
             <span className="material-symbols-outlined text-5xl text-outline-variant">medication</span>
           </div>

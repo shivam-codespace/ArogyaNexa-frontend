@@ -7,8 +7,7 @@ import OrderStatusBadge from '@/components/ui/OrderStatusBadge';
 import Pagination from '@/components/ui/Pagination';
 import LoadingSpinner from '@/components/ui/LoadingSpinner';
 import { ToastContainer, showToast } from '@/components/ui/Toast';
-import { ordersApi } from '@/lib/api/orders';
-import { MOCK_ORDERS } from '@/lib/mockData';
+import { ordersService } from '@/lib/services';
 import { formatCurrency, formatDate } from '@/lib/utils';
 import type { OrderResponse } from '@/types/order';
 import type { PagedResponse } from '@/types/api';
@@ -40,15 +39,10 @@ function AdminOrdersContent() {
 
   const fetchOrders = () => {
     setLoading(true);
-    ordersApi.list({ page, size: 15, status: statusFilter || undefined })
+    ordersService.list({ page, size: 15, status: statusFilter || undefined })
       .then(({ data: res }) => setData(res.data))
       .catch(() => {
-        // Fallback to mock data — replace with real API when backend is running
-        // Source: stitch/stitch/order_management_overview/code.html
-        const filtered = statusFilter
-          ? MOCK_ORDERS.filter(o => o.status === statusFilter)
-          : MOCK_ORDERS;
-        setData({ content: filtered, page: 0, size: 15, totalElements: filtered.length, totalPages: 1, last: true });
+        setData({ content: [], page: 0, size: 15, totalElements: 0, totalPages: 0, last: true });
       })
       .finally(() => setLoading(false));
   };

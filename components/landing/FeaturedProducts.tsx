@@ -1,11 +1,11 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { productsApi } from '@/lib/api/products';
-import { MOCK_PRODUCTS } from '@/lib/mockData';
+import { productsService } from '@/lib/services/products.service';
 import type { ProductResponse } from '@/types/product';
 import ProductCard from '@/components/ui/ProductCard';
 import { ProductCardSkeleton } from '@/components/ui/LoadingSpinner';
+import { imageSelectors } from '@/lib/images';
 
 export default function FeaturedProducts() {
   const ref = useRef<HTMLDivElement>(null);
@@ -23,10 +23,10 @@ export default function FeaturedProducts() {
   }, []);
 
   useEffect(() => {
-    productsApi
+    productsService
       .list({ page: 0, size: 6 })
       .then(({ data }) => setProducts(data.data.content))
-      .catch(() => setProducts(MOCK_PRODUCTS.slice(0, 6)))
+      .catch(() => setProducts([]))
       .finally(() => setLoading(false));
   }, []);
 
@@ -94,13 +94,28 @@ const demoProducts = [
 
 function DemoProductCard({ index, visible }: { index: number; visible: boolean }) {
   const p = demoProducts[index];
+  
+  // Get product images and cycle through them
+  const productImages = imageSelectors.getProductImages();
+  const supplementImages = imageSelectors.getSupplementImages();
+  const allImages = [...productImages, ...supplementImages];
+  const productImage = allImages[index % allImages.length];
+  
   return (
     <div
       className={`card overflow-hidden group transition-all duration-500 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
       style={{ transitionDelay: `${index * 80}ms` }}
     >
       <div className="relative aspect-[4/3] bg-gradient-to-br from-surface-container to-surface-container-high flex items-center justify-center overflow-hidden">
-        <span className="material-symbols-outlined text-6xl text-outline-variant group-hover:scale-110 transition-transform duration-500">medication</span>
+        {productImage ? (
+          <img 
+            src={productImage.src} 
+            alt={productImage.alt}
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          />
+        ) : (
+          <span className="material-symbols-outlined text-6xl text-outline-variant group-hover:scale-110 transition-transform duration-500">medication</span>
+        )}
         {p.rx && (
           <span className="absolute top-3 left-3 badge bg-primary/90 text-white text-[10px]">Rx</span>
         )}

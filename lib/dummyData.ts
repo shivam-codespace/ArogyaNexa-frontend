@@ -433,10 +433,31 @@ export const dummyData = {
 export const images = {
   heroImages: [
     {
+      id: "weshopify-hero",
+      src: "https://lh3.googleusercontent.com/aida-public/AB6AXuAf3SiPsnivzkBCzEXMpwmkNzF0-jUbdH6CjcEyRbVRkPVt3F-En6WFgJWcpIIiC8aHqrD9EI4AFmGfNjAmDa3c-VWSVYnAW6oBRUKxUMEFPGH_h006TjLJZMDhm-yZNZJlGiYZTajtcDyH1AP2_-xtQTD_IM7nGk7QjzgQ-x57nQHzgSZN3evh3CRjnRHDC6Z0YVcEa_BOTye9KfaOfXgoD2jPHl1vzPFVfgIGvNuG5sPe-704YNjnDVY3tdQcraDGK9kUbEprPQw",
+      alt: "Ultra high-definition close up of premium pharmaceutical packaging with minimalist labels and elegant blue typography on a white textured background",
+      category: "hero"
+    },
+    {
       id: "lab-hero",
       src: "https://lh3.googleusercontent.com/aida-public/AB6AXuBtYq71OoP7djnbjxEpY_1-iJ3wBpdhrDGJbGOeZBeqH8a-BE7QkzkrSsNGcdhkkxoXoq3_tuR_2MWy3tGqSqFog3CiD8VPuKdJ1AMwSm1uz1PS55m8nmrHvZ1bEOUxE_dqZOf3KuZvvHjdnK3fTXw-bwxPJ69nQbvAWwFKZgkLqWEKz2DK-5Vy9SPfPMYFuGVFTbr0C6pKph3IlE1EAu1X6H4npVoXVO-HcKRL1jGu-5dH_KgdXawtv3t2cG_ZFg5DF_UOfoe3fwo",
       alt: "Modern clinical laboratory setting with scientific glassware and soft blue ambient lighting reflecting editorial pharmaceutical photography style",
       category: "hero"
+    }
+  ],
+
+  backgroundImages: [
+    {
+      id: "weshopify-background",
+      src: "https://lh3.googleusercontent.com/aida-public/AB6AXuC6Z6PUVHl7uusGgGT_lgr-LyoYmuHTlBaRXE3EyciDDUxstfP7kdTmQpmoMhzXlLO8d7FWWmjYFX93Q462sb5Fb8YkKbjpBeEK7OfibRpOLdWap-z-LKetumCQSEmWwMtG_csDgt3dww3HUIOrBlSRKYtsO1FgFKtS7h1S14wOu6KlLiQ5ImpmaEpZgzjaQnupXE4jogXyQcGbE32abWUtqEj63hjzFUER0eHeJ8z0alxpKIeT4KzsZpcRQaSEZ-yBOMeYBGEQ6Yk",
+      alt: "Close-up of high-end glass apothecary bottles and medical laboratory equipment in a bright, clean, minimalist studio setting with soft natural light",
+      category: "background"
+    },
+    {
+      id: "crystalline",
+      src: "https://lh3.googleusercontent.com/aida-public/AB6AXuCAq7TtMDQ1fqxQEzuMT_mkIC_PTyLmcntfNfBJQPKbW_6SRAwdC1tHLNV0kaOFZH_7skPJYwKq0jLWRbtgG6fIfODSYkf9I9AGs9bSNejna1-yA-2FcA4YD0JLRyyuVCs6HJDsi83x0LoejLYC7A-fglTYhL9wXfto2a1Dt7X8A8ZcOHXHDA30mxbTschjUx3kBaBwM-aWhMXuM7-xVEpo3Xp7uhTrrUneEQ6eB1os7aaz88NVXHjY4smZLLQP_-Jf-w_NENoB9sI",
+      alt: "microscopic view of clean blue crystalline structures with soft focus and medical lighting",
+      category: "background"
     }
   ],
 
@@ -560,15 +581,6 @@ export const images = {
       src: "https://lh3.googleusercontent.com/aida-public/AB6AXuAXZr4lB-uWkLsH1755JEwgeePPZCoGoIA_FyW0Hb3ATC1dWQH8W2pefkT59ufu1i-B6KbSQp1G-BjcYkSylTEl-IDEtjZC8nCcc7oAeD2W8rTLmOXaKMg1L5YAHZc-ve6eZymj8-xs2meV7ZiugXDTHJH1IgangIo6uSZ-KB-JJJs55l0LXXX_vtHP8dxplfAyCZXOdsFF9bzSt-EfC4YbCM7ubJub2X0vEj3uM7KyW6fDD-0Me74mXdw7pFwdpEmeb_gS9J-yPd8",
       alt: "Premium brown glass supplement bottle for Omega Complex capsules on a clean white countertop with artistic botanical shadows",
       category: "prescription"
-    }
-  ],
-
-  backgroundImages: [
-    {
-      id: "crystalline",
-      src: "https://lh3.googleusercontent.com/aida-public/AB6AXuCAq7TtMDQ1fqxQEzuMT_mkIC_PTyLmcntfNfBJQPKbW_6SRAwdC1tHLNV0kaOFZH_7skPJYwKq0jLWRbtgG6fIfODSYkf9I9AGs9bSNejna1-yA-2FcA4YD0JLRyyuVCs6HJDsi83x0LoejLYC7A-fglTYhL9wXfto2a1Dt7X8A8ZcOHXHDA30mxbTschjUx3kBaBwM-aWhMXuM7-xVEpo3Xp7uhTrrUneEQ6eB1os7aaz88NVXHjY4smZLLQP_-Jf-w_NENoB9sI",
-      alt: "microscopic view of clean blue crystalline structures with soft focus and medical lighting",
-      category: "background"
     }
   ]
 }

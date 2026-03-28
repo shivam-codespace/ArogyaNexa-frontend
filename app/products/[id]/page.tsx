@@ -1,13 +1,13 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { useParams, useRouter } from 'next/navigation';
-import Image from 'next/image';
+import FallbackImage from '@/components/ui/FallbackImage';
 import { ShoppingCart, AlertTriangle, FileText, ChevronLeft, Star, Info } from 'lucide-react';
 import Navbar from '@/components/ui/Navbar';
 import Footer from '@/components/ui/Footer';
 import LoadingSpinner from '@/components/ui/LoadingSpinner';
 import { ToastContainer, showToast } from '@/components/ui/Toast';
-import { productsApi } from '@/lib/api/products';
+import { productsService } from '@/lib/services/products.service';
 import { useAppDispatch } from '@/hooks/useAppDispatch';
 import { useAuth } from '@/hooks/useAuth';
 import { addToCartThunk } from '@/store/cartSlice';
@@ -32,8 +32,8 @@ export default function ProductDetailPage() {
     if (!id) return;
     const numId = parseInt(id);
     Promise.all([
-      productsApi.getById(numId),
-      productsApi.getAlternatives(numId).catch(() => ({ data: { data: [] } })),
+      productsService.getById(numId),
+      productsService.getAlternatives(numId).catch(() => ({ data: { data: [] } })),
     ])
       .then(([prodRes, altRes]) => {
         setProduct(prodRes.data.data);
@@ -81,13 +81,7 @@ export default function ProductDetailPage() {
             {/* Images */}
             <div className="space-y-4">
               <div className="relative aspect-square rounded-2xl overflow-hidden bg-surface-container-low">
-                {images[activeImage] ? (
-                  <Image src={images[activeImage]} alt={product.name} fill className="object-cover" sizes="(max-width: 1024px) 100vw, 50vw" />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center">
-                    <span className="material-symbols-outlined text-8xl text-outline-variant">medication</span>
-                  </div>
-                )}
+                <FallbackImage src={images[activeImage]} alt={product.name} fill className="object-cover" sizes="(max-width: 1024px) 100vw, 50vw" />
                 {product.nearExpiry && (
                   <div className="absolute top-4 left-4 flex items-center gap-1.5 bg-amber-500/90 text-white text-xs font-medium px-3 py-1.5 rounded-full backdrop-blur-sm">
                     <AlertTriangle size={14} /> Near Expiry

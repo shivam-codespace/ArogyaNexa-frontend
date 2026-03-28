@@ -5,19 +5,11 @@ import Navbar from '@/components/ui/Navbar';
 import Footer from '@/components/ui/Footer';
 import ProtectedRoute from '@/components/ui/ProtectedRoute';
 import { ToastContainer } from '@/components/ui/Toast';
-import api from '@/lib/axios';
 import { formatDate } from '@/lib/utils';
-import { MOCK_PRESCRIPTIONS } from '@/lib/mockData';
+import { prescriptionsService, type PrescriptionItem } from '@/lib/services/articles.service';
 import type { ApiResponse } from '@/types/api';
 
-interface Prescription {
-  id: string;
-  status: 'PENDING' | 'APPROVED' | 'REJECTED';
-  fileUrl: string;
-  notes?: string;
-  createdAt: string;
-  pharmacistNote?: string;
-}
+type Prescription = PrescriptionItem;
 
 const STATUS_STEPS = ['Document Received', 'Pharmacist Assigned', 'Clinical Validation', 'Approved'];
 
@@ -34,17 +26,14 @@ function VerificationContent() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    api.get<ApiResponse<Prescription[]>>('/api/v1/prescriptions')
+    prescriptionsService
+      .list()
       .then(({ data }) => setPrescriptions(data.data))
-      .catch(() => {
-        // Fallback to mock data — replace with real API when backend is running
-        // Source: stitch/stitch/verification_status_tracking/code.html
-        setPrescriptions(MOCK_PRESCRIPTIONS as Prescription[]);
-      })
+      .catch(() => setPrescriptions([]))
       .finally(() => setLoading(false));
   }, []);
 
-  const displayPrescriptions = prescriptions.length > 0 ? prescriptions : (MOCK_PRESCRIPTIONS as Prescription[]);
+  const displayPrescriptions = prescriptions;
 
   const getStepIndex = (status: string) => {
     if (status === 'APPROVED') return 4;

@@ -9,8 +9,7 @@ import OrderStatusBadge from '@/components/ui/OrderStatusBadge';
 import Pagination from '@/components/ui/Pagination';
 import LoadingSpinner from '@/components/ui/LoadingSpinner';
 import { ToastContainer } from '@/components/ui/Toast';
-import { ordersApi } from '@/lib/api/orders';
-import { MOCK_ORDERS } from '@/lib/mockData';
+import { ordersService } from '@/lib/services/orders.service';
 import { formatCurrency, formatDate } from '@/lib/utils';
 import type { OrderResponse } from '@/types/order';
 import type { PagedResponse } from '@/types/api';
@@ -30,9 +29,9 @@ function OrdersContent() {
 
   useEffect(() => {
     setLoading(true);
-    ordersApi.list({ page, size: 10 })
+    ordersService.list({ page, size: 10 })
       .then(({ data: res }) => setData(res.data))
-      .catch(() => setData({ content: MOCK_ORDERS, page: 0, size: 10, totalElements: MOCK_ORDERS.length, totalPages: 1, last: true }))
+      .catch(() => setData({ content: [], page: 0, size: 10, totalElements: 0, totalPages: 0, last: true }))
       .finally(() => setLoading(false));
   }, [page]);
 
