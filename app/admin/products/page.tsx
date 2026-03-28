@@ -1,8 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { Plus, Edit, Trash2, Search } from 'lucide-react';
-import Navbar from '@/components/ui/Navbar';
-import Footer from '@/components/ui/Footer';
+import AdminSidebar from '@/components/layout/AdminSidebar';
 import ProtectedRoute from '@/components/ui/ProtectedRoute';
 import Pagination from '@/components/ui/Pagination';
 import LoadingSpinner from '@/components/ui/LoadingSpinner';
@@ -20,6 +19,14 @@ export default function AdminProductsPage() {
     </ProtectedRoute>
   );
 }
+
+const NAV_ITEMS = [
+  { href: '/admin/dashboard', icon: 'dashboard', label: 'Overview' },
+  { href: '/admin/products', icon: 'inventory_2', label: 'Products' },
+  { href: '/admin/orders', icon: 'receipt_long', label: 'Orders' },
+  { href: '/admin/users', icon: 'group', label: 'Users' },
+  { href: '/admin/payments', icon: 'payments', label: 'Payments' },
+];
 
 function AdminProductsContent() {
   const [data, setData] = useState<PagedResponse<ProductResponse> | null>(null);
@@ -64,27 +71,63 @@ function AdminProductsContent() {
 
   return (
     <>
-      <Navbar />
-      <div className="pt-20 min-h-screen bg-surface">
-        <div className="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-            <div>
-              <span className="section-label">Admin Dashboard</span>
-              <h1 className="font-headline text-4xl text-primary mt-1">Product Management</h1>
-            </div>
-            <button className="btn-primary"><Plus size={18} /> Add Product</button>
+      <AdminSidebar title="ArogyaNexa" subtitle="Pharmacy Admin" navItems={NAV_ITEMS} />
+      <div className="ml-64 min-h-screen bg-surface">
+        <header className="sticky top-0 z-30 flex items-center justify-between px-8 h-16 bg-white/80 backdrop-blur-md shadow-sm shadow-primary/5">
+          <div>
+            <nav className="flex gap-2 text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-1">
+              <span>Catalog</span><span>/</span>
+              <span className="text-primary">Pharmaceuticals</span>
+            </nav>
+            <h1 className="font-headline text-2xl text-primary">Product Management</h1>
           </div>
+          <div className="flex gap-3">
+            <div className="relative">
+              <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-outline" />
+              <input type="text" placeholder="Search clinical inventory..." value={search}
+                onChange={(e) => { setSearch(e.target.value); setPage(0); }}
+                className="input-field pl-9 py-2 text-sm w-64" />
+            </div>
+            <button className="btn-primary text-sm"><Plus size={18} /> Add New Product</button>
+          </div>
+        </header>
 
-          {/* Search */}
-          <div className="relative mb-6 max-w-md">
-            <Search size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-outline" />
-            <input
-              type="text"
-              placeholder="Search products..."
-              value={search}
-              onChange={(e) => { setSearch(e.target.value); setPage(0); }}
-              className="input-field pl-10"
-            />
+        <div className="p-8 max-w-7xl mx-auto">
+          {/* Inventory Insights */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            <div className="bg-primary/5 rounded-2xl p-6 border border-primary/10">
+              <div className="flex justify-between items-start mb-4">
+                <div className="p-2 bg-primary/10 rounded-lg">
+                  <span className="material-symbols-outlined text-primary">analytics</span>
+                </div>
+                <span className="text-[10px] font-bold text-primary uppercase tracking-widest">+12% Growth</span>
+              </div>
+              <h5 className="text-primary text-sm font-bold uppercase tracking-widest mb-1">Stock Turnover</h5>
+              <p className="font-headline text-4xl text-primary font-bold">4.2x</p>
+              <p className="text-xs text-on-surface-variant mt-2">Inventory cycles per quarter</p>
+            </div>
+            <div className="bg-secondary-container/10 rounded-2xl p-6 border border-secondary-container/20">
+              <div className="flex justify-between items-start mb-4">
+                <div className="p-2 bg-secondary-container/20 rounded-lg">
+                  <span className="material-symbols-outlined text-secondary">health_and_safety</span>
+                </div>
+                <span className="text-[10px] font-bold text-secondary uppercase tracking-widest">Compliance Ready</span>
+              </div>
+              <h5 className="text-secondary text-sm font-bold uppercase tracking-widest mb-1">Prescription Items</h5>
+              <p className="font-headline text-4xl text-secondary font-bold">186</p>
+              <p className="text-xs text-on-surface-variant mt-2">Registered controlled substances</p>
+            </div>
+            <div className="bg-error/5 rounded-2xl p-6 border border-error/10">
+              <div className="flex justify-between items-start mb-4">
+                <div className="p-2 bg-error/10 rounded-lg">
+                  <span className="material-symbols-outlined text-error">warning</span>
+                </div>
+                <span className="text-[10px] font-bold text-error uppercase tracking-widest">Attention Required</span>
+              </div>
+              <h5 className="text-error text-sm font-bold uppercase tracking-widest mb-1">Expiring Soon</h5>
+              <p className="font-headline text-4xl text-error font-bold">14</p>
+              <p className="text-xs text-on-surface-variant mt-2">Products expire within 30 days</p>
+            </div>
           </div>
 
           {loading ? (
@@ -155,7 +198,6 @@ function AdminProductsContent() {
           )}
         </div>
       </div>
-      <Footer />
       <ToastContainer />
     </>
   );

@@ -72,12 +72,8 @@ export default function WellnessPage() {
             {RESEARCH_ARTICLES.map((article) => (
               <div key={article.title} className="group cursor-pointer">
                 <div className="relative aspect-[4/3] rounded-xl overflow-hidden mb-6 bg-gradient-to-br from-surface-container to-surface-container-high">
-                  
                   <div className="w-full h-full flex items-center justify-center">
-                    <img className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" alt="Macro photography of blue pharmaceutical capsules on a pristine white surface" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwpUpak2RL8a8y7h_9oHGKgQnambZwKE_E6wPdOyzKd1ZU8xLKF9T0utBIyOzIpZsoTapBIKnbvhpYe8IxBTxHZOka1l79nGr8Hjs9AgjoQ-jPDYZ_RLjlVdRGtiCLefsyDJnyjRSbN9p5vwT1n83stv_Pfg9GGEk1RUawbo8sPwD-MX1154kL6dzxuLLaOgaHkG-FhgB0jnAHSezKqsCpSICvd893iV54-OKjskEO03qoCYrBI9i6JqAvWDf6TAlqwWifzqenNNQ" />
-
                     <span className="material-symbols-outlined text-6xl text-outline-variant group-hover:scale-110 transition-transform duration-700">science</span>
-                    
                   </div>
                   <div className="absolute top-4 left-4 badge bg-white/90 text-primary text-[10px] uppercase tracking-widest">{article.category}</div>
                 </div>
@@ -88,7 +84,7 @@ export default function WellnessPage() {
                 </div>
                 <Link href={`/wellness/${article.slug}`} className="font-headline text-xl text-primary mb-3 leading-snug group-hover:text-primary-container transition-colors block">{article.title}</Link>
                 <p className="text-on-surface-variant text-sm leading-relaxed line-clamp-2 mb-4">{article.excerpt}</p>
-                <span className="text-[10px] font-bold text-tertiary-container flex items-center gap-1 uppercase">
+                <span className="text-[10px] font-bold text-on-tertiary-fixed-variant flex items-center gap-1 uppercase">
                   <span className="material-symbols-outlined text-sm" style={{ fontVariationSettings: "'FILL' 1" }}>verified</span> Verified Research
                 </span>
               </div>

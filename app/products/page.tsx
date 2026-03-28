@@ -85,11 +85,18 @@ function ProductsContent() {
           {/* Header */}
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
             <div>
+              <nav className="flex items-center gap-2 text-xs uppercase tracking-widest text-on-surface-variant font-medium mb-4">
+                <a href="/" className="hover:text-primary">Home</a>
+                <span className="material-symbols-outlined text-[14px]">chevron_right</span>
+                <a href="/products" className="hover:text-primary">Pharmacy</a>
+                <span className="material-symbols-outlined text-[14px]">chevron_right</span>
+                <span className="text-primary font-bold">{keyword ? `Results for "${keyword}"` : 'All Medicines'}</span>
+              </nav>
               <h1 className="font-headline text-4xl lg:text-5xl text-primary leading-tight">
                 {keyword ? `Results for "${keyword}"` : 'Clinical Therapeutics'}
               </h1>
               {data && (
-                <p className="text-on-surface-variant mt-2 text-sm">
+                <p className="text-on-surface-variant mt-2 max-w-xl">
                   {data.totalElements.toLocaleString()} products found
                 </p>
               )}
@@ -127,8 +134,28 @@ function ProductsContent() {
             {/* Sidebar */}
             {sidebarOpen && (
               <aside className="w-64 flex-shrink-0 space-y-6">
+                {/* Category Navigation */}
+                <div className="card p-5 space-y-1">
+                  <div className="mb-4 px-2">
+                    <h2 className="font-headline text-xl text-primary">Shop by Category</h2>
+                    <p className="text-sm font-medium text-on-surface-variant opacity-70">Browse our curated selection</p>
+                  </div>
+                  {[
+                    { icon: 'medical_services', label: 'All Medicines', active: !scheduleType && !dosageForm },
+                    { icon: 'spa', label: 'Wellness' },
+                    { icon: 'person', label: 'Personal Care' },
+                    { icon: 'child_care', label: 'Baby Care' },
+                    { icon: 'monitor_heart', label: 'Health Devices' },
+                  ].map((cat) => (
+                    <div key={cat.label} className={cn('flex items-center gap-3 px-3 py-2.5 rounded-lg transition-transform hover:translate-x-1 cursor-pointer', cat.active ? 'bg-blue-100/50 text-primary font-bold' : 'text-on-surface-variant hover:bg-surface-container-low')}>
+                      <span className="material-symbols-outlined text-[20px]">{cat.icon}</span>
+                      <span className="text-sm">{cat.label}</span>
+                    </div>
+                  ))}
+                </div>
+
                 <div className="card p-5 space-y-5">
-                  <h3 className="font-semibold text-on-surface text-sm">Schedule Type</h3>
+                  <h3 className="text-xs uppercase tracking-widest font-bold text-on-surface-variant">Schedule Type</h3>
                   <div className="space-y-2">
                     {SCHEDULE_TYPES.map((s) => (
                       <label key={s} className="flex items-center gap-2 cursor-pointer group">
@@ -146,7 +173,7 @@ function ProductsContent() {
                 </div>
 
                 <div className="card p-5 space-y-5">
-                  <h3 className="font-semibold text-on-surface text-sm">Dosage Form</h3>
+                  <h3 className="text-xs uppercase tracking-widest font-bold text-on-surface-variant">Dosage Form</h3>
                   <div className="space-y-2">
                     {DOSAGE_FORMS.map((d) => (
                       <label key={d} className="flex items-center gap-2 cursor-pointer group">
@@ -172,6 +199,12 @@ function ProductsContent() {
                     />
                     <span className="text-sm text-on-surface-variant">OTC Only (No Rx needed)</span>
                   </label>
+                </div>
+
+                <div className="mt-auto pt-4">
+                  <button onClick={() => router.push('/prescriptions')} className="w-full py-3 bg-gradient-to-br from-primary to-primary-container text-white text-sm font-semibold rounded-md shadow-sm hover:opacity-90 transition-all active:scale-95">
+                    Upload Prescription
+                  </button>
                 </div>
               </aside>
             )}

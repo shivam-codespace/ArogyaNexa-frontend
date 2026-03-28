@@ -1,7 +1,7 @@
 'use client';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ShoppingCart, Bookmark, AlertTriangle, FileText } from 'lucide-react';
+import { AlertTriangle, FileText } from 'lucide-react';
 import { useAppDispatch } from '@/hooks/useAppDispatch';
 import { useAuth } from '@/hooks/useAuth';
 import { addToCartThunk } from '@/store/cartSlice';
@@ -86,26 +86,26 @@ export default function ProductCard({ product, className }: ProductCardProps) {
 
       {/* Content */}
       <div className="p-5 flex flex-col gap-3">
-        <div className="flex items-start justify-between gap-2">
-          <div className="flex-1 min-w-0">
-            <p className="section-label text-[10px] mb-1">{product.dosageForm}</p>
-            <h3 className="font-headline text-base font-semibold text-primary leading-snug group-hover:text-primary-container transition-colors line-clamp-2">
-              {product.name}
-            </h3>
+        <div className="flex justify-between items-start mb-2">
+          <span className="text-[10px] uppercase tracking-widest font-bold text-on-surface-variant">{product.dosageForm}</span>
+          <div className="flex items-center gap-1 text-secondary">
+            <span className="material-symbols-outlined text-[14px]" style={{ fontVariationSettings: "'FILL' 1" }}>star</span>
+            <span className="text-xs font-bold">4.8</span>
           </div>
-          <button className="p-1.5 text-outline hover:text-primary transition-colors flex-shrink-0" aria-label="Save">
-            <Bookmark size={16} />
-          </button>
         </div>
 
+        <h3 className="font-headline text-xl text-primary group-hover:text-primary-container transition-colors line-clamp-2">
+          {product.name}
+        </h3>
+
         {product.saltComposition && (
-          <p className="text-xs text-on-surface-variant italic line-clamp-1">{product.saltComposition}</p>
+          <p className="text-xs text-on-surface-variant italic line-clamp-2 leading-relaxed">{product.saltComposition}</p>
         )}
 
         {/* Price & Cart */}
-        <div className="flex items-center justify-between mt-auto pt-3 border-t border-surface-container-high">
-          <div>
-            <span className="text-lg font-headline font-semibold text-primary">
+        <div className="flex items-center justify-between mt-auto">
+          <div className="px-3 py-1.5 bg-secondary-container rounded-md">
+            <span className="text-lg font-bold text-on-secondary-container">
               {formatCurrency(product.finalPrice)}
             </span>
             {discount && (
@@ -119,7 +119,7 @@ export default function ProductCard({ product, className }: ProductCardProps) {
             onClick={handleAddToCart}
             disabled={product.expired || !isAuthenticated || adding}
             className={cn(
-              'w-9 h-9 rounded-full flex items-center justify-center transition-all duration-200',
+              'w-10 h-10 rounded-full flex items-center justify-center transition-all duration-200',
               product.expired || !isAuthenticated
                 ? 'bg-surface-container text-outline cursor-not-allowed'
                 : added
@@ -131,7 +131,7 @@ export default function ProductCard({ product, className }: ProductCardProps) {
             {adding ? (
               <span className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
             ) : (
-              <ShoppingCart size={16} />
+              <span className="material-symbols-outlined text-[20px]">add_shopping_cart</span>
             )}
           </button>
         </div>

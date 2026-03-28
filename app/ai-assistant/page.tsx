@@ -101,7 +101,7 @@ export default function AiAssistantPage() {
       <Navbar />
       <div className="pt-16 h-screen flex overflow-hidden bg-surface">
         {/* Left sidebar */}
-        <aside className="hidden lg:flex w-72 h-full bg-surface-container-low flex-col border-r border-outline-variant/10">
+        <aside className="hidden lg:flex w-80 h-full bg-surface-container-low flex-col border-r border-outline-variant/10">
           <div className="p-6 border-b border-outline-variant/15">
             <h2 className="font-headline text-xl text-primary mb-1">Clinical Consults</h2>
             <p className="section-label text-[10px]">Historical Context</p>
@@ -182,8 +182,8 @@ export default function AiAssistantPage() {
                   <div className={cn(
                     'rounded-3xl p-4',
                     msg.role === 'user'
-                      ? 'clinical-gradient text-white rounded-tr-none'
-                      : 'bg-gradient-to-br from-white to-surface-container-low border border-white/50 shadow-primary-sm rounded-tl-none text-on-surface-variant'
+                      ? 'bg-gradient-to-br from-primary to-primary-container text-white rounded-tr-none shadow-[4px_4px_15px_rgba(0,65,130,0.2)]'
+                      : 'bg-gradient-to-br from-white to-surface-container-low border border-white/50 shadow-[4px_4px_15px_rgba(0,65,130,0.05),-4px_-4px_15px_rgba(255,255,255,0.8)] rounded-tl-none text-on-surface-variant'
                   )}>
                     <p className="text-sm leading-relaxed">{msg.content}</p>
                     <span className={cn('text-[10px] mt-2 block italic', msg.role === 'user' ? 'text-white/70 text-right' : 'text-outline')}>
